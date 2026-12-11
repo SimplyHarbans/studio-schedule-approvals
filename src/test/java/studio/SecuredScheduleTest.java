@@ -54,6 +54,20 @@ class SecuredScheduleTest {
     }
 
     @Test
+    void coordinatorCanSubmitBothEffectsButCannotApproveThem() {
+        authenticate("coordinator", "ROLE_COORDINATOR", "ROLE_APPROVER");
+        var id = gateway.proposePair("ridge", 0, TARGET, "guest");
+        var unchanged = schedule.snapshot();
+        assertThrows(AccessDeniedException.class, () -> gateway.approve(id));
+        assertEquals(unchanged, schedule.snapshot());
+        authenticate("supervisor", "ROLE_APPROVER");
+        gateway.approve(id);
+        assertEquals(TARGET, schedule.snapshot().get("ridge").slot());
+        assertEquals(unchanged.get("ridge").slot(), schedule.snapshot().get("guest").slot());
+        assertThrows(Schedule.Conflict.class, () -> gateway.approve(id));
+    }
+
+    @Test
     void rejectsBlankSubject() {
         authenticate(" ", "ROLE_COORDINATOR");
         assertThrows(AuthenticationCredentialsNotFoundException.class, () -> gateway.propose("ridge", 0, TARGET));

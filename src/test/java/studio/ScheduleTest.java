@@ -32,6 +32,30 @@ class ScheduleTest {
     private final Schedule schedule = fixture();
 
     @Test
+    void sameIncomingSessionCannotBeAllocatedTwice() {
+        var first = schedule.proposePair(COORDINATOR, "ridge", 0, TARGET, "guest");
+        var second = schedule.proposePair(COORDINATOR, "glass", 0, slot("Isolation", 16, 18), "guest");
+        schedule.approve(APPROVER, first);
+        var after = schedule.snapshot();
+        assertThrows(Schedule.Conflict.class, () -> schedule.approve(APPROVER, second));
+        assertEquals(after, schedule.snapshot());
+        assertEquals(3, after.size());
+    }
+
+    @Test
+    void overlapOrChangedDestinationLeavesBothSidesUntouched() {
+        assertThrows(Schedule.Conflict.class, () ->
+                schedule.proposePair(COORDINATOR, "ridge", 0, slot("Live", 15, 17), "guest"));
+        var pair = schedule.proposePair(COORDINATOR, "ridge", 0, TARGET, "guest");
+        var move = schedule.propose(COORDINATOR, "glass", 0, TARGET);
+        schedule.approve(APPROVER, move);
+        var after = schedule.snapshot();
+        assertThrows(Schedule.Conflict.class, () -> schedule.approve(APPROVER, pair));
+        assertEquals(after, schedule.snapshot());
+        assertFalse(schedule.snapshot().containsKey("guest"));
+    }
+
+    @Test
     void proposesWithoutWritingThenAppliesExactlyOnce() {
         var before = schedule.snapshot();
         UUID id = schedule.propose(COORDINATOR, "ridge", 0, TARGET);

@@ -49,7 +49,7 @@ final class Schedule {
         }
     }
 
-    private record Move(String bookingId, long revision, Slot destination, String proposer) {}
+    private record Move(String bookingId, long revision, Slot destination, String proposer, String replacement) {}
 
     static final class Denied extends RuntimeException {
         Denied(String message) { super(message); }
@@ -77,6 +77,16 @@ final class Schedule {
     }
 
     synchronized UUID propose(Actor actor, String bookingId, long revision, Slot destination) {
+        return propose(actor, bookingId, revision, destination, null);
+    }
+
+    synchronized UUID proposePair(Actor actor, String bookingId, long revision,
+                                  Slot destination, String incomingId) {
+        if (incomingId == null || incomingId.isBlank()) throw new IllegalArgumentException("Incoming booking required");
+        return propose(actor, bookingId, revision, destination, incomingId);
+    }
+
+    private UUID propose(Actor actor, String bookingId, long revision, Slot destination, String incomingId) {
         actor.require(Role.COORDINATOR);
         Booking current = requireRevision(bookingId, revision);
         if (destination.equals(current.slot())) throw new IllegalArgumentException("Move must change the slot");
@@ -84,8 +94,9 @@ final class Schedule {
             throw new IllegalArgumentException("Move must preserve booking duration");
         }
         requireFree(bookingId, destination);
+        if (incomingId != null) checkReplacement(current, destination, incomingId);
         UUID id = UUID.randomUUID();
-        pending.put(id, new Move(bookingId, revision, destination, actor.id()));
+        pending.put(id, new Move(bookingId, revision, destination, actor.id(), incomingId));
         return id;
     }
 
@@ -97,9 +108,21 @@ final class Schedule {
         Booking current = requireRevision(move.bookingId(), move.revision());
         requireFree(current.id(), move.destination());
         Booking updated = new Booking(current.id(), move.destination(), Math.incrementExact(current.revision()));
+        // Validate both effects before either becomes visible. The original booking
+        // must still own the slot and the incoming party must still be unbooked.
+        if (move.replacement() != null) {
+            checkReplacement(current, move.destination(), move.replacement());
+            Booking incoming = new Booking(move.replacement(), current.slot(), 0);
+            bookings.put(incoming.id(), incoming);
+        }
         bookings.put(updated.id(), updated);
         pending.remove(proposalId);
         return updated;
+    }
+
+    private void checkReplacement(Booking current, Slot destination, String incomingId) {
+        if (bookings.containsKey(incomingId)) throw new Conflict("Incoming booking already exists");
+        if (current.slot().overlaps(destination)) throw new Conflict("Move would overlap the incoming session");
     }
 
     private Booking requireRevision(String id, long revision) {

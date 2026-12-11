@@ -27,6 +27,14 @@ final class SecuredSchedule {
         }
     }
 
+    UUID proposePair(String bookingId, long revision, Schedule.Slot destination, String incomingId) {
+        try {
+            return schedule.proposePair(actor(), bookingId, revision, destination, incomingId);
+        } catch (Schedule.Denied denied) {
+            throw new AccessDeniedException(denied.getMessage(), denied);
+        }
+    }
+
     Schedule.Booking approve(UUID proposalId) {
         try {
             return schedule.approve(actor(), proposalId);
