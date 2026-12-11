@@ -1,6 +1,6 @@
 # Copperline Studio · Schedule authorization
 
-[Companion React example](https://github.com/SimplyHarbans/reactjs-) · [More studio projects](https://harbans-grewal.jocundkoi8192.chatgpt.site/#timbre)
+[Companion React example](https://github.com/SimplyHarbans/reactjs-) · [More studio projects](https://simplyharbans.github.io/#timbre)
 
 A fictional studio lets coordinators propose moves to existing reservations and gives a second person the final say. This example shows how to enforce that rule at the scheduling service, where every write goes through the same checks.
 
