@@ -1,6 +1,6 @@
 # Studio Schedule Approvals
 
-[Companion React example](https://github.com/SimplyHarbans/reactjs-) · [More studio projects](https://simplyharbans.github.io/#timbre)
+[Companion React example](https://github.com/SimplyHarbans/studio-schedule-review) · [More studio projects](https://simplyharbans.github.io/#timbre)
 
 A fictional studio lets coordinators propose moves to existing reservations and gives a second person the final say. This example shows how to enforce that rule at the scheduling service, where every write goes through the same checks.
 
@@ -12,7 +12,7 @@ Use JDK 17+ and Maven 3.9+. Build the CLI and copy its JSON reader dependencies.
 mvn clean verify dependency:copy-dependencies -DincludeArtifactIds=jackson-databind,jackson-core,jackson-annotations
 ```
 
-Download a proposal from [Studio Schedule Review](https://github.com/SimplyHarbans/reactjs-/tree/review/timbre-booking-change). The reviewer supplies the report separately. For a first run, use the React repository’s `src/fixtures/timbre-pilot-report.json`. Put it and the downloaded proposal in the Java repository directory as `timbre-pilot-report.json` and `timbre-proposal.tsv`. Use a new directory name for an independent review exercise.
+Download a proposal from [Studio Schedule Review](https://github.com/SimplyHarbans/studio-schedule-review). The reviewer supplies the report separately. For a first run, use the React repository’s `src/fixtures/timbre-pilot-report.json`. Put it and the downloaded proposal in the Java repository directory as `timbre-pilot-report.json` and `timbre-proposal.tsv`. Use a new directory name for an independent review exercise.
 
 ```sh
 java -cp "target/classes:target/dependency/*" studio.BookingReview inspect timbre-pilot-report.json timbre-proposal.tsv
@@ -52,7 +52,7 @@ In the fixture, Ridge Meridian occupies the Live Room at 14:00–16:00. A coordi
 
 In a second fixture only Ridge Meridian is booked. The incoming band wants that exact slot. Splitting the move and replacement into two writes would let a third band take the newly available room. The service validates both effects before changing either booking. It checks the current revision, new time, incoming ID and reviewer while holding the same lock.
 
-Choose **Move the reservation** in the [React example](https://github.com/SimplyHarbans/reactjs-). Download `proposal.tsv`, then run these commands from this repository with the file in your current directory.
+Choose **Move the reservation** in the [React example](https://github.com/SimplyHarbans/studio-schedule-review). Download `proposal.tsv`, then run these commands from this repository with the file in your current directory.
 
 ```sh
 javac -d out src/main/java/studio/Schedule.java src/main/java/studio/PairReplay.java
