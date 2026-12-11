@@ -1,8 +1,31 @@
-# Copperline Studio · Schedule authorization
+# Studio Schedule Approvals
 
 [Companion React example](https://github.com/SimplyHarbans/reactjs-) · [More studio projects](https://simplyharbans.github.io/#timbre)
 
 A fictional studio lets coordinators propose moves to existing reservations and gives a second person the final say. This example shows how to enforce that rule at the scheduling service, where every write goes through the same checks.
+
+## Review a Timbre booking
+
+Use JDK 17+ and Maven 3.9+. Build the CLI and copy its JSON reader dependencies.
+
+```sh
+mvn clean verify dependency:copy-dependencies -DincludeArtifactIds=jackson-databind,jackson-core,jackson-annotations
+```
+
+Download a proposal from [Studio Schedule Review](https://github.com/SimplyHarbans/reactjs-/tree/review/timbre-booking-change). The reviewer supplies the report separately. For a first run, use the React repository’s `src/fixtures/timbre-pilot-report.json`. Put it and the downloaded proposal in the Java repository directory as `timbre-pilot-report.json` and `timbre-proposal.tsv`. Use a new directory name for an independent review exercise.
+
+```sh
+java -cp "target/classes:target/dependency/*" studio.BookingReview inspect timbre-pilot-report.json timbre-proposal.tsv
+java -cp "target/classes:target/dependency/*" studio.BookingReview approve timbre-pilot-report.json timbre-proposal.tsv reviews-demo > timbre-decision.tsv
+```
+
+On Windows use a semicolon between the two classpath entries. Open `timbre-decision.tsv` in the browser review. The returned line binds the result to the exact proposal. Try `decline` with a different ledger directory. Repeat either action with the same proposal and directory to see the recorded decision. A later contradictory action in that same ledger returns the original decision.
+
+To exercise an outdated proposal, make a copy of the report and change the booking’s start from `10:00` to `13:00` in its `bookings` entry. Rerun the previous command with that copy. The receipt is `outdated`, even if a decision was recorded earlier. An observed occupied destination also returns `outdated`. Neither outcome changes the earlier review. An absent booking is outdated as well.
+
+This CLI reviews a single synthetic booking against report facts. It does not infer availability from an empty slot, order snapshots by age, authenticate a reviewer, transfer consent, quote a new price, or edit a calendar. Choose the applicable snapshot independently. The local decision ledger makes the first review sticky per proposal ID and uses a local filesystem lock and atomic rename. Its TSV files can be edited by anyone with filesystem access.
+
+## Copperline demonstration
 
 ## Run the example
 
