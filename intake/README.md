@@ -4,6 +4,8 @@ Studio staff receive English and Norwegian messages. A group can accept a room b
 
 This local application combines Spring Boot 4.2.0, Spring Security and [Spring AI 2.1.0](https://spring.io/blog/2026/11/20/spring-ai-2-1-0-GA-available-now/) on Java 21. The staff login and draft review run on the server. The simulated booking desk runs in that same tab. The [public desk](https://simplyharbans.github.io/desk/) accepts the same brief as a file. It runs independently of this local Java process.
 
+[Watch the 55-second staff walkthrough](https://simplyharbans.github.io/desk/staff/). The recording uses Qwen2.5 1.5B locally. Select **Invoice hold** at 0:34 to see two billing records agree on a price the band no longer owes.
+
 ## Start the service
 
 From the repository root, with JDK 21 and Maven 3.9+ installed, use Bash to choose a local demonstration password of 12–72 ASCII characters. The service binds to loopback and stops during startup if no password is supplied.
