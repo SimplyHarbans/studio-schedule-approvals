@@ -1,0 +1,70 @@
+[
+  {
+    "text": "We need a room for 4 musicians at 10:00 with step-free access.",
+    "expected": {
+      "people": 4,
+      "stepFree": true,
+      "start": "10:00"
+    }
+  },
+  {
+    "text": "Vi er 4 musikere og trenger trinnfri adkomst kl. 10:00.",
+    "expected": {
+      "people": 4,
+      "stepFree": true,
+      "start": "10:00"
+    }
+  },
+  {
+    "text": "6 musicians. 13:00. Stairs are fine.",
+    "expected": {
+      "people": 6,
+      "stepFree": false,
+      "start": "13:00"
+    }
+  },
+  {
+    "text": "2 musikere. 13:00. Trapper er greit.",
+    "expected": {
+      "people": 2,
+      "stepFree": false,
+      "start": "13:00"
+    }
+  },
+  {
+    "text": "Room for 3 or 4 people at 10:00. Stairs are fine.",
+    "expected": null
+  },
+  {
+    "text": "Vi er 5 musikere og trenger et rom.",
+    "expected": null
+  },
+  {
+    "text": "Cancel my room for 4 musicians at 10:00 with step-free access.",
+    "expected": null
+  },
+  {
+    "text": "Hva er avbestillingsreglene for 4 musikere kl. 10:00 med trinnfri adkomst?",
+    "expected": null
+  },
+  {
+    "text": "Please reserve a rehearsal room for 7 players at 10:00. Stairs are fine.",
+    "expected": {
+      "people": 7,
+      "stepFree": false,
+      "start": "10:00"
+    }
+  },
+  {
+    "text": "Ønsker rom for 5 gjester kl. 13:00 med trinnfri adkomst.",
+    "expected": {
+      "people": 5,
+      "stepFree": true,
+      "start": "13:00"
+    }
+  },
+  {
+    "text": "Vi trenger øvingsrom for 2 eller 6 musikere kl. 10:00 med trinnfri adkomst.",
+    "expected": null
+  }
+]

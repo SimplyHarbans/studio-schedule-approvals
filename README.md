@@ -1,5 +1,9 @@
 # Studio Schedule Approvals
 
+[**Sign in to the rehearsal desk locally**](intake/) · [Open the guest desk](https://simplyharbans.github.io/desk/) · [Reproduce the Spring AI comparison](intake/checks/eval/)
+
+The new [staff application](intake/) runs Spring Boot 4.2, Spring Security and Spring AI 2.1. A coordinator reviews a message, confirms the requirements, handles a room conflict and checks the final invoice against the accepted price. The model is optional. The original planning and approval exercises below run separately.
+
 [Companion React example](https://github.com/SimplyHarbans/studio-schedule-review) · [More studio projects](https://simplyharbans.github.io/#timbre)
 
 A fictional studio lets coordinators propose moves to existing reservations and gives a second person the final say. This example shows how to enforce that rule at the scheduling service, where every write goes through the same checks.

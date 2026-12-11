@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Staff intake · Timbre</title>
+  <link rel="stylesheet" href="/screen.css">
+  <script src="/intake.js" defer></script>
+</head>
+<body>
+<header>
+  <p class="brand">Timbre <span>/ Staff intake</span></p>
+  <form action="/logout" method="post">
+    <input type="hidden" name="_csrf" id="csrf">
+    <button class="quiet" id="logout" disabled>Sign out</button>
+  </form>
+</header>
+<main>
+  <h1>Prepare a rehearsal brief.</h1>
+  <p id="model" role="status">Checking the staff session…</p>
+  <div class="spread">
+    <section>
+      <h2><span>01</span> The message</h2>
+      <form id="request">
+        <label for="text">Rehearsal request <small>· Fictional messages only</small></label>
+        <textarea id="text" maxlength="500" rows="5" required>We need a room for 4 musicians at 10:00 with step-free access.</textarea>
+        <div class="examples">
+          <button type="button" class="quiet" id="english">English</button>
+          <button type="button" class="quiet" id="norwegian">Norsk</button>
+          <button type="button" class="quiet" id="six">Six musicians</button>
+          <button type="button" class="quiet" id="unclear">Missing details</button>
+        </div>
+        <p>One studio day. Groups of up to eight can request 10:00 or 13:00. Check access needs with the group.</p>
+        <button id="draft" disabled>Prepare draft →</button>
+      </form>
+    </section>
+    <section>
+      <h2><span>02</span> Staff review</h2>
+      <p id="notice" role="status" tabindex="-1">Prepare a draft to check the details before sending them to the booking desk.</p>
+      <form id="review" hidden>
+        <label>People <small id="groupQuote"></small>
+          <input id="people" type="number" min="1" max="8" step="1" required>
+        </label>
+        <label>Start time <small id="timeQuote"></small>
+          <select id="start" required><option value="">Choose a time</option><option>10:00</option><option>13:00</option></select>
+        </label>
+        <label>Step-free access <small id="accessQuote"></small>
+          <select id="stepFree" required><option value="">Choose a requirement</option><option value="true">Required</option><option value="false">Stairs are fine</option></select>
+        </label>
+        <label class="check"><input id="checked" type="checkbox" required> I checked these requirements with the group.</label>
+        <button id="open">Continue to desk →</button>
+        <button id="download" class="quiet">Download reviewed brief ↓</button>
+      </form>
+    </section>
+  </div>
+  <section id="next" hidden>
+    <h2><span>03</span> Take the brief to the desk</h2>
+    <p id="outcome" role="status"></p>
+    <a href="https://simplyharbans.github.io/desk/" rel="noopener noreferrer" target="_blank">Open the studio desk ↗</a>
+  </section>
+  <p id="error" role="alert"></p>
+  <footer>Local staff session · The brief excludes message text. No room, price or payment is authorised here.</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,31 @@
+:root {color-scheme: light; background:#f7f5ef; color:#22251f; font:16px/1.55 system-ui,sans-serif}
+* {box-sizing:border-box}
+body {margin:0 auto; padding:0 clamp(16px,4vw,55px); max-width:1150px}
+header {display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #cfcabe; gap:8px}
+.brand {font:700 1.35rem Georgia,serif}
+.brand span, small, footer {color:#57594e; font:normal .9rem/1.6 system-ui,sans-serif}
+h1,h2 {font:normal clamp(2.4rem,6vw,4.75rem)/1.07 Georgia,serif; letter-spacing:-.045em; margin:1em 0 .25em}
+h2 {font-size:1.8rem; margin:0 0 .8em}
+h2 span {color:#a73e16; font: .85rem ui-monospace,monospace; margin-right:.7rem}
+.spread {display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:2.25rem 0 1rem}
+section,.signin {min-width:0; padding:clamp(16px,3vw,36px); background:#fffefa; border:1px solid #dedbd1; border-radius:14px}
+.signin {max-width:450px; margin:9vh auto}
+.signin h1 {font-size:3rem}
+label {display:block; font-weight:600; margin:1em 0 .4em}
+input,textarea,select,button {font:inherit; color:inherit; padding:.66em .85em; border:1px solid #a39d8d; border-radius:7px; background:white; width:100%}
+textarea {resize:vertical; display:block}
+input,select {display:block; margin:.36em 0}
+button {background:#22251f; color:white; font-weight:550; border:0; cursor:pointer; width:auto; min-height:44px}
+button:hover {background:#a73e16}
+button:disabled {opacity:.6; cursor:progress}
+button.quiet, a {background:none; color:#993812; padding-inline:0; text-decoration:underline; text-underline-offset:4px; font-size:.94rem}
+:focus-visible {outline:3px solid #b94d21; outline-offset:3px}
+.check {display:flex; align-items:flex-start; gap:.6em; margin:1.4em 0; font-weight:400}
+input[type=checkbox] {width:1.25rem; height:1.25rem; flex-shrink:0; accent-color:#993812; margin:.2em 0}
+.examples {display:flex; flex-wrap:wrap; gap:.3rem .95rem}
+#next {background:#eaf0e3}
+#error {color:#963314}
+footer {margin:2em 0}
+@media(max-width:740px) {.spread {grid-template-columns:minmax(0,1fr)} .brand span {display:block}}
+
+#download {display:block; margin-top:.55rem}
