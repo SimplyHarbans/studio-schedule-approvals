@@ -2,9 +2,25 @@
 
 A rehearsal coordinator follows a request from an English or Norwegian message through room selection, a musician’s recorded approval, a durable reservation and invoice review. A room change needs a new approval. An interrupted confirmation can be recovered without reserving twice. Two billing records agreeing with each other still fail if they differ from the accepted price.
 
-The authenticated workspace runs on **Java 21, Spring Boot 4.2.0, Spring Security, Spring AI 2.1.0, JDBC and a file-backed H2 database**. Sign in at `/login`; the product opens at `/workspace/`. The public browser guest edition remains a separately labelled simulation. Cases created in the authenticated service are saved on the server and survive sign-out, a browser refresh and process restart.
+The authenticated workspace runs on **Java 21, Spring Boot 4.2.0, Spring Security, Spring AI 2.1.0, JDBC and a file-backed H2 database**. Sign in at `/login`. The intake console at `/` hands reviewed requests to `/workspace/`. The public browser guest edition remains a separately labelled simulation. Cases created in the authenticated service are saved on the server and survive sign-out, a browser refresh and process restart.
 
-## Run the workspace
+## Start with a private instance
+
+[Create a GitHub Codespace](https://codespaces.new/SimplyHarbans/studio-schedule-approvals) or use a Linux machine with Docker, bash, curl and OpenSSL. Codespaces uses your GitHub account and its compute and storage allowance. Check your budget before starting and stop the instance when finished. Leave port 8080 private.
+
+Codespaces runs the first command automatically. From the repository root on your own machine, run it once. The first build downloads Java dependencies and a CPU model. Allow several minutes.
+
+```bash
+bash intake/deploy/studio.sh start
+bash intake/deploy/studio.sh status
+bash intake/deploy/studio.sh password
+```
+
+When healthy, open **Ports → 8080** in a browser in Codespaces or [open the local console](http://127.0.0.1:8080/). Sign in as **coordinator** with the password shown only in your interactive terminal. Use fictional messages. Run the four sample checks before creating a draft, then try an English request and a cancellation. Expand the trace, correct a field and save. Follow the request into the server workspace.
+
+The launcher creates separate random staff and database passwords under `~/.config/timbre/credentials` by default. Protect and back up that file separately from the stopped database. Use `bash intake/deploy/studio.sh stop` to stop the container and `rebuild` after code changes. Docker volumes survive a container replacement on the same engine. Treat a Codespace as disposable. Export evidence before deleting or rebuilding the environment.
+
+## Run the Java service without Docker
 
 Install a full JDK 21 and Maven 3.9+. From the repository root, build the application and choose a local password. The application requires at least 12 characters and at most 72 UTF-8 bytes; there is no default password.
 
@@ -24,14 +40,9 @@ The database defaults to `./data/timbre.mv.db`, relative to the process working 
 
 ### Container
 
-The container runs as a non-root user. Preserve the mounted volume when replacing the container:
+The [Dockerfile](Dockerfile) packages Java 21 and Ollama with a non-root entry point. The launcher binds only to loopback, drops capabilities and keeps Ollama inside the container. Model files live in `/var/cache/models`, case state in `/var/lib/studio`. Startup checks the manifest and warms the model before launching the JVM. A failed initial pull or digest check blocks startup. Later provider errors leave manual review available.
 
-```sh
-docker build -t timbre-intake .
-docker run --rm -p 127.0.0.1:8080:8080 -e TIMBRE_PASSWORD -v timbre-data:/app/data timbre-intake
-```
-
-The container listens on its internal interface; the published host port above remains on loopback. The Dockerfile is supplied for deployment reproducibility. See the verification receipt for which runtime was actually exercised.
+For a persistent private deployment, run one replica behind HTTPS with private ingress and the two mounted volumes. Set independent `TIMBRE_PASSWORD` and `TIMBRE_DATABASE_PASSWORD` secrets. The image expects secure cookies by default. Only the local HTTP launcher and test harness turn them off. Forward port 8080 or set `PORT`. Probe `/readyz` for web readiness and use the signed-in evaluation to check inference. A healthy listener alone says nothing about model quality. Avoid public exposure without an access gateway, abuse controls and a data retention policy.
 
 ## Complete a case
 
@@ -86,7 +97,22 @@ TIMBRE_OLLAMA_ENABLED=true TIMBRE_OLLAMA_MODEL=qwen2.5:1.5b java -jar target/int
 
 See the existing [paired model evaluation](checks/eval/) for synthetic inputs, observed results and scoring. These are historical runs of the intake component; they do not establish reliability on unobserved customer messages. The Java tests exercise the actual Spring AI client against a controlled HTTP endpoint, independently of model quality. No live model is required for the durable workflow verification.
 
-The earlier message-only intake remains at `/` and can export `timbre.intake.v1` for the original guest desk. The main signed-in product starts at `/workspace/` and writes its reviewed request directly to the durable API.
+### Inspect a decision
+
+[Two roles](src/main/java/studio/timbre/Interpretation.java) share one model. The proposer returns typed values. [Java](src/main/java/studio/timbre/DraftService.java) aligns them to source phrases and rejects ambiguous or unsupported input before spending a second call. The reviewer gets the original message with a different prompt and no proposal. Its output must agree. Correlated errors remain possible. Neither role can write a booking. The last requested draft wins even when a slower earlier response arrives late.
+
+Each role has a 25-second deadline. There is one provider slot, held until the actual call ends. A busy or timed-out provider returns control to staff. [Session telemetry](src/main/java/studio/timbre/DraftTelemetry.java) exposes the last 32 decisions at `GET /api/observability`. It includes trace IDs, status, elapsed time by stage, model calls and nearest-rank server p95. No prompts, candidates or user names are included. Logout clears the window. Reviewed cases persist separately.
+
+### Reproduce the live gate
+
+From `intake/` with port 8080 free and Docker installed, run the same disposable CPU workflow as CI.
+
+```bash
+docker build -t timbre:review .
+bash checks/live/container-check.sh
+```
+
+The [evaluator](checks/live/evaluate.py) signs in with a random password, checks CSRF-protected exports and matches each draft ID with a four-stage trace. It requires all 16 cases to finish, at least four correct drafts among eight clear requests, zero wrong fields, zero unsafe drafts and zero outages. The threshold is a demo regression check. Eight clear examples cannot establish field reliability. See `target/live-evaluation.json` for the fixture hash, model manifest, outcomes, provider attempts and end-to-end timings. [CI](../.github/workflows/intake.yml) also installs Chromium to exercise the handoff.
 
 ## Verify the deployed behaviour
 

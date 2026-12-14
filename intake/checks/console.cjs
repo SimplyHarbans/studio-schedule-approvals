@@ -28,7 +28,12 @@ async function run() {
     await page.waitForURL(origin+'/login**');
     await page.locator('input[name=password]').fill(process.env.TIMBRE_PASSWORD);
     await page.locator('form button[type=submit],form button:not([type])').first().click();
-    await by('norwegian').click();
+    if (process.env.TIMBRE_CHECK_BROWSER === 'true') {
+      await by('evaluate').waitFor();
+      await page.waitForFunction(()=>!document.querySelector('#evaluate').disabled);
+    } else {
+      await by('norwegian').click();
+    }
     const response = page.waitForResponse(r=>r.url()===origin+'/api/draft',{timeout:75000});
     await by('draft').press('Enter');
     const ticket = await (await response).json();
@@ -53,7 +58,13 @@ async function run() {
     assert.equal(await by('checked').isChecked(),true);
     const creation = page.waitForResponse(r=>r.url()===origin+'/api/workspace/cases' && r.request().method()==='POST');
     await by('save').press('Enter');
-    const record = await (await creation).json();
+    assert.equal((await creation).ok(),true);
+    await page.waitForURL(origin+'/workspace/index.html#/case/*');
+    const savedId = page.url().split('/').pop();
+    const persisted = await page.request.get(origin+'/api/workspace/cases/'+savedId);
+    assert.equal(persisted.status(),200);
+    const record = await persisted.json();
+    assert.equal(record.id,savedId);
     assert.equal(record.status,'REQUESTED');
     assert.equal(record.source,ticket.candidate?'spring-ai':'manual');
     assert.equal(record.durationMinutes,90);

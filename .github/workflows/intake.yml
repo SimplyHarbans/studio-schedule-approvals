@@ -66,12 +66,23 @@ jobs:
           persist-credentials: false
       - name: Build CPU runtime
         run: docker build -t timbre:review .
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install browser for live acceptance
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm exec --offline -- playwright install chromium --only-shell
       - name: Verify authenticated model workflow
+        env:
+          TIMBRE_CHECK_BROWSER: 'true'
         run: bash checks/live/container-check.sh
       - name: Preserve sanitised evaluation
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: live-model-evidence
-          path: intake/target/live-evaluation.json
+          path: |
+            intake/target/live-evaluation.json
+            intake/target/console/
           if-no-files-found: warn

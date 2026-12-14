@@ -6,6 +6,10 @@
 
 ## Keep an AI draft outside the booking transaction
 
+[Launch a private Codespace](https://codespaces.new/SimplyHarbans/studio-schedule-approvals) · [Sign-in and Docker instructions](intake/#start-with-a-private-instance) · [Orchestrator](intake/src/main/java/studio/timbre/DraftService.java) · [Evaluation gate](intake/checks/live/evaluate.py)
+
+A cancellation can contain every field needed to book a room. Try it beside a genuine request. Follow a proposal through evidence checks and a blind second reading, then inspect the timing and decision for each stage. A staff member still owns the booking. The private Docker instance runs inference on its own CPU. Use synthetic data only. Codespaces consumes your GitHub allowance.
+
 Start with the [authenticated service](intake/). Compare the [paired model results](intake/checks/eval/) with the [recorded replay](https://simplyharbans.github.io/ai-engineering/#evaluation). Inspect the [server and restart checks](intake/checks/evidence/2026-12-14-server-workflow/) for the recovery boundary.
 
 Export a closed workspace case and run the [independent Python review](https://github.com/SimplyHarbans/timbre-acceptance/tree/master/workspace-review). The public Studio uses local browser storage. The CLI proposal exchange below is a separate exercise.

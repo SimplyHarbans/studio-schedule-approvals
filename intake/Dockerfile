@@ -13,8 +13,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certifi
     && mkdir -p /opt/studio /var/lib/studio /var/cache/models && chown studio:studio /var/lib/studio /var/cache/models
 COPY --from=inference /bin/ollama /usr/local/bin/ollama
 COPY --from=inference /usr/lib/ollama/ /usr/lib/ollama/
-COPY --from=build /build/target/intake-1.0.0.jar /opt/studio/app.jar
-COPY deploy/start.sh /opt/studio/start.sh
+COPY --from=build --chmod=0644 /build/target/intake-1.0.0.jar /opt/studio/app.jar
+COPY --chmod=0644 deploy/start.sh /opt/studio/start.sh
 ENV OLLAMA_MODELS=/var/cache/models OLLAMA_HOST=127.0.0.1:11434 OLLAMA_NUM_PARALLEL=1 OLLAMA_MAX_LOADED_MODELS=1 \
     TIMBRE_OLLAMA_MODEL=qwen2.5:1.5b TIMBRE_OLLAMA_ENABLED=true SERVER_ADDRESS=0.0.0.0 \
     TIMBRE_DATABASE_URL="jdbc:h2:file:/var/lib/studio/timbre;WRITE_DELAY=0;LOCK_TIMEOUT=10000" \
