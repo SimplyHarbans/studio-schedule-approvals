@@ -1,0 +1,23 @@
+name: Verify private studio launch
+on:
+  workflow_dispatch:
+  push:
+    branches: [review/private-launch]
+permissions:
+  contents: read
+jobs:
+  private-launch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run the configured startup command and verify sign-in behind HTTPS
+        run: bash intake/checks/live/private-launch.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: private-launch-evidence
+          path: intake/target/private-smoke.json
+          if-no-files-found: warn
