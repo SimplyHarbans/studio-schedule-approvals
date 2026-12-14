@@ -15,3 +15,12 @@
 .comparison-link{margin-top:20px}
 .console-link{display:inline-flex;align-items:center;min-height:44px;color:var(--pine);font-weight:600;text-underline-offset:4px;white-space:nowrap}
 @media(max-width:600px){.account .mode-tag{display:none}.topbar{flex-wrap:wrap}.account{flex-wrap:wrap}}
+@media(max-width:480px){
+  .workspace,.content,.case-head,.case-main,.case-main>*,.case-aside>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+  .progress{flex-wrap:wrap;gap:8px}
+  .progress li{flex:1 0 70px}
+  .case-reference,.panel-head,.sidebar-top{flex-wrap:wrap}
+  .topbar{gap:4px 10px}
+  .account{justify-content:space-between;width:100%}
+  .account .identity{display:inline}
+}
