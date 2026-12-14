@@ -12,7 +12,7 @@ export TIMBRE_OLLAMA_BASE_URL="http://$OLLAMA_HOST"
 unset TIMBRE_PASSWORD_FILE
 # The model process does not receive staff, hosting or database credentials.
 run_model() {
-  env -i PATH="$PATH" HOME="$HOME" OLLAMA_HOST="$OLLAMA_HOST" OLLAMA_MODELS="$OLLAMA_MODELS" \
+  env -i PATH="$PATH" LD_LIBRARY_PATH=/usr/lib/ollama HOME="$HOME" OLLAMA_HOST="$OLLAMA_HOST" OLLAMA_MODELS="$OLLAMA_MODELS" \
     OLLAMA_NUM_PARALLEL=1 OLLAMA_MAX_LOADED_MODELS=1 OLLAMA_KEEP_ALIVE=15m ollama "$@"
 }
 shutdown() {
@@ -23,7 +23,7 @@ shutdown() {
 trap shutdown EXIT
 trap 'exit 143' INT TERM
 if [[ "$TIMBRE_OLLAMA_ENABLED" == true ]]; then
-  (exec env -i PATH="$PATH" HOME="$HOME" OLLAMA_HOST="$OLLAMA_HOST" OLLAMA_MODELS="$OLLAMA_MODELS" OLLAMA_NUM_PARALLEL=1 OLLAMA_MAX_LOADED_MODELS=1 OLLAMA_KEEP_ALIVE=15m ollama serve) &
+  (exec env -i PATH="$PATH" LD_LIBRARY_PATH=/usr/lib/ollama HOME="$HOME" OLLAMA_HOST="$OLLAMA_HOST" OLLAMA_MODELS="$OLLAMA_MODELS" OLLAMA_NUM_PARALLEL=1 OLLAMA_MAX_LOADED_MODELS=1 OLLAMA_KEEP_ALIVE=15m ollama serve) &
   model=$!
   curl -fsS --retry 20 --retry-delay 1 --retry-connrefused "http://$OLLAMA_HOST/api/version"
   if ! run_model show "$TIMBRE_OLLAMA_MODEL" >/dev/null 2>&1; then
@@ -37,7 +37,7 @@ if [[ "$TIMBRE_OLLAMA_ENABLED" == true ]]; then
   fi
   echo "Ollama manifest SHA-256 $digest"
   curl --fail --silent --show-error --max-time 90 "http://$OLLAMA_HOST/api/generate" \
-    -d "{\"model\":\"$TIMBRE_OLLAMA_MODEL\",\"stream\":false}" >/dev/null
+    -d "{\"model\":\"$TIMBRE_OLLAMA_MODEL\",\"stream\":false,\"options\":{\"num_thread\":2,\"num_ctx\":2048}}" >/dev/null
 fi
 java -jar /opt/studio/app.jar &
 app=$!

@@ -21,7 +21,9 @@ async function run() {
     page.on('console',msg=>{if (msg.type()==='error' && /Content Security Policy/i.test(msg.text())) errors.push('CSP');});
     const by = id=>page.locator('#'+id);
     const checkWidth = async () => {
+      await page.evaluate(()=>document.fonts.ready.then(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())))));
       const [inner,scroll] = await page.evaluate(()=>[innerWidth,document.documentElement.scrollWidth]);
+      if(scroll>inner) console.log(await page.evaluate(()=>[...document.body.querySelectorAll('*')].filter(el=>el.getBoundingClientRect().right>innerWidth+1).slice(0,12).map(el=>[el.tagName,el.className,el.getBoundingClientRect().right])));
       assert.equal(inner,scroll,'Horizontal overflow at '+inner+' pixels');
     };
     await page.goto(origin+'/');
@@ -75,6 +77,7 @@ async function run() {
     await page.locator('.case-head').waitFor();
     assert.match(await page.locator('.case-head').innerText(),/Fjord ensemble/i);
     await page.setViewportSize({width:320,height:740});
+    await page.screenshot({path:path.join(dir,'case-320.png'),fullPage:true});
     await checkWidth();
     await page.locator('.console-link').click();
     await page.waitForFunction(()=>document.querySelector('#runs')?.textContent==='1');

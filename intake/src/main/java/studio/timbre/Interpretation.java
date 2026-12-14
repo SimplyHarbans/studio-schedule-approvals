@@ -58,7 +58,7 @@ class Interpretation {
         transport.setReadTimeout(Duration.ofSeconds(25));
         var api = OllamaApi.builder().baseUrl(baseUrl)
             .restClientBuilder(RestClient.builder().requestFactory(transport)).build();
-        var options = OllamaChatOptions.builder().model(model).temperature(0.0).numPredict(320).build();
+        var options = OllamaChatOptions.builder().model(model).temperature(0.0).numThread(2).numCtx(2048).numPredict(96).build();
         var backend = OllamaChatModel.builder().ollamaApi(api).options(options)
             .retryTemplate(new RetryTemplate(error -> false)).build();
         return ChatClient.create(backend);
