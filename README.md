@@ -1,16 +1,22 @@
-# Studio Schedule Approvals
+# Timbre Studio · Authenticated Spring AI service
 
-[Run Studio](https://simplyharbans.github.io/workspace/#/demo) · [Architecture](https://simplyharbans.github.io/timbre/) · [All components](https://simplyharbans.github.io/#projects) · [Port Call](https://simplyharbans.github.io/port-call/) · [Engineering blog](https://simplyharbans.github.io/blog/)
+<a id="keep-an-ai-draft-outside-the-booking-transaction"></a>
 
-**Harbans Singh Grewal** · Technical Lead & Solutions Architect · [End-to-end Software Delivery Intelligence](https://simplyharbans.github.io/ai-engineering/#lifecycle) · [CV](https://simplyharbans.github.io/cv/)
+## A cancellation can look exactly like a booking
 
-**Timbre Studio · Java 21 · Spring Boot · Spring Security · Spring AI · Ollama**
+A message can contain a room, a time and a group size and still ask to cancel. I built a Java 21 service in which the model proposes fields, a second pass checks the original message, and a staff member decides whether to proceed.
 
-## Keep an AI draft outside the booking transaction
+[Read the orchestrator](intake/src/main/java/studio/timbre/DraftService.java) · [Inspect the evaluation gate](intake/checks/live/evaluate.py) · [Explore 16 traces](https://simplyharbans.github.io/studio-ai/)
 
-[Launch a private Codespace](https://codespaces.new/SimplyHarbans/studio-schedule-approvals) · [Sign-in and Docker instructions](intake/#start-with-a-private-instance) · [Orchestrator](intake/src/main/java/studio/timbre/DraftService.java) · [Evaluation gate](intake/checks/live/evaluate.py)
+Spring Security protects the staff workspace. The application owns pricing, approval and reservation state. A provider timeout leaves a manual route and a trace of the failure.
 
-A cancellation can contain every field needed to book a room. Try it beside a genuine request. Follow a proposal through evidence checks and a blind second reading, then inspect the timing and decision for each stage. A staff member still owns the booking. The private Docker instance runs inference on its own CPU. Use synthetic data only. Each reviewer starts their own instance. To keep it free, use a personal account with [included compute and storage](https://docs.github.com/en/codespaces/troubleshooting/troubleshooting-included-usage) remaining and paid use blocked. Choose two cores, keep port 8080 private and delete your Codespace after exporting any results you need. Alternatively, inspect the recorded traces or run locally.
+[Read the incident investigation](https://simplyharbans.github.io/blog/ready-but-unavailable/) · [Run the signed-in workspace](intake/)
+
+## Run privately
+
+[Launch a private Codespace](https://codespaces.new/SimplyHarbans/studio-schedule-approvals) · [Sign-in and Docker instructions](intake/#start-with-a-private-instance)
+
+Compare a cancellation with a genuine request. Follow a proposal through evidence checks and a blind second reading, then inspect the timing and decision for each stage. A staff member still owns the booking. The private Docker instance runs inference on its own CPU. Use synthetic data only. Each reviewer starts their own instance. To keep it free, use a personal account with [included compute and storage](https://docs.github.com/en/codespaces/troubleshooting/troubleshooting-included-usage) remaining and paid use blocked. Choose two cores, keep port 8080 private and delete your Codespace after exporting any results you need. Alternatively, inspect the recorded traces or run locally.
 
 [Private launch check](https://github.com/SimplyHarbans/studio-schedule-approvals/actions/runs/49390842294) exercised the devcontainer startup command with secure cookies, an isolated HTTPS proxy, four live model cases and a restart. The check ran on a disposable CI machine. GitHub handles account sign-in and forwarded ports in a real Codespace.
 
@@ -32,11 +38,7 @@ Start with the [authenticated service](intake/). Compare the [paired model resul
 
 Export a closed workspace case and run the [independent Python review](https://github.com/SimplyHarbans/timbre-acceptance/tree/master/workspace-review). The public Studio uses local browser storage. The CLI proposal exchange below is a separate exercise.
 
----
-
-[**Sign in to the rehearsal desk locally**](intake/) · [Open the guest workspace](https://simplyharbans.github.io/workspace/) · [Reproduce the Spring AI comparison](intake/checks/eval/)
-
-The new [staff application](intake/) runs Spring Boot 4.2, Spring Security and Spring AI 2.1. A coordinator reviews a message, confirms the requirements, handles a room conflict and checks the final invoice against the accepted price. The model is optional. The original planning and approval exercises below run separately.
+## Schedule change CLI
 
 [Companion React example](https://github.com/SimplyHarbans/studio-schedule-review) · [More studio projects](https://simplyharbans.github.io/#timbre)
 
@@ -102,3 +104,7 @@ Paste the single output line back into React. The two supported later start time
 ## Scope
 
 The example models moves for one studio, in local studio time, inside one JVM. State disappears on restart. It has no login provider, HTTP endpoint, durable audit log, rejection action or expiry policy for pending proposals. A production integration would need an authentication provider that supplies a canonical, immutable subject ID through `Authentication.getName()`, plus durable transactional storage to preserve the same checks across instances. The React example can be used independently.
+
+---
+
+[Harbans Singh Grewal](https://github.com/SimplyHarbans) · [Software Delivery Intelligence](https://simplyharbans.github.io/ai-engineering/#walkthrough) · [Studio architecture](https://simplyharbans.github.io/timbre/) · [All components](https://simplyharbans.github.io/#projects) · [Engineering blog](https://simplyharbans.github.io/blog/) · [CV](https://simplyharbans.github.io/cv/)
