@@ -161,9 +161,8 @@ class WorkspaceHttpTest {
         UUID draftId = UUID.randomUUID();
         // A trusted server-side grounded draft fixture; inference itself has separate client tests.
         var candidate = new DraftService.Candidate(true, 4, true, "10:00", "4 musicians", "10:00", "step-free access");
-        session.setAttribute("intake.draft", new IntakeController.Ticket(draftId, "grounded", candidate));
-        session.setAttribute(IntakeController.CURRENT_TEXT, original);
-        session.setAttribute(IntakeController.CURRENT_OWNER, owner);
+        session.setAttribute("intake.draft", new IntakeController.BoundDraft(
+            new IntakeController.Ticket(draftId, "grounded", candidate), original, owner));
         Map<String,Object> payload = request();
         payload.put("draftId", draftId.toString());
         payload.put("message", original);

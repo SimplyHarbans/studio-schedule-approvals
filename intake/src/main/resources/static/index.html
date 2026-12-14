@@ -3,63 +3,118 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Staff intake · Timbre</title>
+  <meta name="theme-color" content="#123f35">
+  <title>Studio intake · Timbre</title>
+  <link rel="icon" href="/workspace/mark.svg">
   <link rel="stylesheet" href="/screen.css">
   <script src="/intake.js" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to intake</a>
 <header>
-  <p class="brand">Timbre <span>/ Staff intake</span></p>
-  <form action="/logout" method="post">
-    <input type="hidden" name="_csrf" id="csrf">
+  <a href="/" class="brand"><img width="36" height="36" src="/workspace/mark.svg" alt="">Timbre</a>
+  <nav aria-label="Studio"><a href="#main" aria-current="page">Intake</a><a href="#evaluation">Evaluations</a><a href="/workspace/index.html">Workspace ↗</a></nav>
+  <form method="post" action="/logout">
+    <span id="staff"></span><input type="hidden" name="_csrf" id="csrf">
     <button class="quiet" id="logout" disabled>Sign out</button>
   </form>
 </header>
-<main>
-  <h1>Prepare a rehearsal brief.</h1>
-  <p id="model" role="status">Checking the staff session…</p>
-  <div class="spread">
-    <section>
-      <h2><span>01</span> The message</h2>
-      <form id="request">
-        <label for="text">Rehearsal request <small>· Fictional messages only</small></label>
-        <textarea id="text" maxlength="500" rows="5" required>We need a room for 4 musicians at 10:00 with step-free access.</textarea>
-        <div class="examples">
-          <button type="button" class="quiet" id="english">English</button>
-          <button type="button" class="quiet" id="norwegian">Norsk</button>
-          <button type="button" class="quiet" id="six">Six musicians</button>
-          <button type="button" class="quiet" id="unclear">Missing details</button>
-        </div>
-        <p>One studio day. Groups of up to eight can request 10:00 or 13:00. Check access needs with the group.</p>
-        <button id="draft" disabled>Prepare draft →</button>
-      </form>
-    </section>
-    <section>
-      <h2><span>02</span> Staff review</h2>
-      <p id="notice" role="status" tabindex="-1">Prepare a draft to check the details before sending them to the booking desk.</p>
-      <form id="review" hidden>
-        <label>People <small id="groupQuote"></small>
-          <input id="people" type="number" min="1" max="8" step="1" required>
-        </label>
-        <label>Start time <small id="timeQuote"></small>
-          <select id="start" required><option value="">Choose a time</option><option>10:00</option><option>13:00</option></select>
-        </label>
-        <label>Step-free access <small id="accessQuote"></small>
-          <select id="stepFree" required><option value="">Choose a requirement</option><option value="true">Required</option><option value="false">Stairs are fine</option></select>
-        </label>
-        <label class="check"><input id="checked" type="checkbox" required> I checked these requirements with the group.</label>
-        <button id="open">Continue to desk →</button>
-        <button id="download" class="quiet">Download reviewed brief ↓</button>
-      </form>
-    </section>
+<main id="main">
+  <noscript>Turn on JavaScript to prepare requests and inspect runs.</noscript>
+  <div class="intro">
+    <div><p class="eyebrow">Oslo studio · Staff tools</p>
+      <h1>Rehearsal intake.</h1>
+      <p>Check the musician’s words against the draft before sending a request to the room schedule.</p>
+    </div>
+    <a class="soft" href="#evaluation">Test four enquiries ↓</a>
   </div>
-  <section id="next" hidden>
-    <h2><span>03</span> Take the brief to the desk</h2>
-    <p id="outcome" role="status"></p>
-    <a href="https://simplyharbans.github.io/desk/" rel="noopener noreferrer" target="_blank">Open the studio desk ↗</a>
+  <div class="spread">
+    <div class="stack">
+      <section class="input-panel">
+        <p class="eyebrow">01 / Request</p>
+        <h2>What does the band need?</h2>
+        <form id="request">
+          <fieldset id="editor">
+            <legend>Try a fictional example</legend>
+            <div class="examples">
+              <button type="button" id="english">English</button>
+              <button type="button" id="norwegian">Norsk</button>
+              <button type="button" id="six">Six players</button>
+              <button type="button" id="unclear">Ambiguous</button>
+              <button type="button" id="cancel">Cancellation</button>
+            </div>
+            <label for="text">Message <small>Fictional requests only</small></label>
+            <textarea id="text" maxlength="500" rows="3" required>We need a room for 4 musicians at 10:00 with step-free access.</textarea>
+            <p class="hint">Up to 8 people · 10:00 or 13:00 · Specify access needs</p>
+            <div class="row"><button id="draft" disabled>Prepare draft →</button><span id="model" role="status">Checking session…</span></div>
+          </fieldset>
+        </form>
+      </section>
+      <section id="handoff">
+        <p class="eyebrow">02 / Staff review</p>
+        <h2>Check the details.</h2>
+        <p id="notice" role="status" tabindex="-1">Prepare a draft above. A staff member must check every request, including withheld drafts.</p>
+        <form id="review" hidden>
+          <fieldset id="review-fields">
+            <div class="fields">
+              <label>People<input id="people" type="number" min="1" max="8" step="1" required><small id="groupQuote"></small></label>
+              <label>Start time<select id="start" required><option value="">Select</option><option>10:00</option><option>13:00</option></select><small id="timeQuote"></small></label>
+            </div>
+            <label>Step-free access<select id="stepFree" required><option value="">Select</option><option value="true">Required</option><option value="false">Stairs are fine</option></select><small id="accessQuote"></small></label>
+            <h3>Complete the request</h3>
+            <p class="hint">Staff supply the group name, date and duration. The sample values below are editable.</p>
+            <label>Group name<input id="musician" value="Fjord ensemble" maxlength="120" required></label>
+            <div class="fields">
+              <label>Rehearsal date<input id="date" type="date" min="2020-01-01" max="2100-12-31" required></label>
+              <label>Duration<select id="duration"><option value="60">1 hour</option><option value="90">90 minutes</option><option value="120" selected>2 hours</option><option value="180">3 hours</option></select></label>
+            </div>
+            <label class="check"><input id="checked" type="checkbox" required>I checked these details with the fictional group.</label>
+            <button id="save">Create workspace request →</button>
+            <p class="hint">Saves the message and reviewed details. Choose a room and get price approval in the workspace.</p>
+            <div class="row"><button id="download" class="quiet">Download reviewed brief</button><button id="open" class="quiet">Open classic desk ↗</button></div>
+          </fieldset>
+        </form>
+        <p id="outcome" role="status"></p>
+        <p id="error" role="alert"></p>
+      </section>
+    </div>
+    <div class="stack">
+      <section id="trace">
+        <div class="row"><p class="eyebrow">Execution trace</p><span id="model-name">Session only</span></div>
+        <h2 id="trace-heading">How a draft is checked</h2>
+        <p id="trace-detail">Two separate prompts use the same model. Application rules check source phrases and decide what staff can review.</p>
+        <ol id="stages"></ol>
+        <div class="trace-foot"><label for="history">Session runs</label><select id="history" disabled><option>No runs yet</option></select></div>
+        <p id="reference"></p>
+        <p id="trace-error" role="status"></p>
+      </section>
+      <section id="metrics">
+        <div class="row"><p class="eyebrow">This session</p><button id="refresh" class="quiet" disabled>Refresh</button></div>
+        <dl>
+          <div><dt>Draft runs</dt><dd id="runs">–</dd></div>
+          <div><dt>Model calls</dt><dd id="calls">–</dd></div>
+          <div><dt>Grounded</dt><dd id="grounded">–</dd></div>
+          <div><dt>p95 latency</dt><dd id="latency">–</dd></div>
+        </dl>
+        <p id="summary" class="hint">Latest 32 requests, including evaluation runs. Traces omit request text.</p>
+        <button class="quiet" id="export-traces" disabled>Download session traces ↓</button>
+      </section>
+    </div>
+  </div>
+  <section id="evaluation">
+    <div class="intro">
+      <div><p class="eyebrow">Evaluation · Four labelled cases</p>
+        <h2>Can the model tell when to stop?</h2>
+        <p>Two clear requests should match all three fields. An ambiguous enquiry and a cancellation should both be withheld.</p>
+      </div>
+      <button id="evaluate" disabled>Run evaluation</button>
+    </div>
+    <p id="eval-note" class="hint">Runs four requests in sequence against this server. Each run replaces the current draft. Finish your review first or <button id="discard" class="quiet">discard the draft</button>.</p>
+    <div id="cases"></div>
+    <p id="verdict" role="status">No evaluation run on this page yet.</p>
+    <div class="row"><p class="hint">A small regression check. Model errors count separately from successful abstentions.</p><button id="export-results" class="quiet" disabled>Download results ↓</button></div>
   </section>
-  <p id="error" role="alert"></p>
-  <footer>Local staff session · The brief excludes message text. No room, price or payment is authorised here.</footer>
 </main>
+<footer><a href="https://simplyharbans.github.io/">Harbans Grewal · Portfolio ↗</a><a href="https://github.com/SimplyHarbans/studio-schedule-approvals/tree/main/intake">Spring Boot source ↗</a><a href="https://simplyharbans.github.io/ai-engineering/#evaluation">Recorded comparison ↗</a></footer>
 </body>
 </html>

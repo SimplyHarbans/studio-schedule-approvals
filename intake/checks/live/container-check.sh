@@ -18,4 +18,4 @@ for i in {1..120}; do
 done
 digest=$(docker exec "$name" sha256sum /var/cache/models/manifests/registry.ollama.ai/library/qwen2.5/1.5b | cut -d' ' -f1)
 mkdir -p target
-python3 checks/live/evaluate.py --base-url http://127.0.0.1:8080 --model-digest "$digest" --output target/live-evaluation.json
+python3 checks/live/evaluate.py --base-url http://127.0.0.1:8080 --model-digest "$digest" --min-correct 4 --output target/live-evaluation.json

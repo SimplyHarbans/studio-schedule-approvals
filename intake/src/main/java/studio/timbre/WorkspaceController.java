@@ -33,12 +33,12 @@ final class WorkspaceController {
     WorkspaceCase create(Principal staff, @RequestBody WorkspaceService.Create request, HttpSession session) {
         String source = "manual";
         if (request.draftId() != null) {
-            if (!(session.getAttribute("intake.draft") instanceof IntakeController.Ticket ticket)
-                || !ticket.id().equals(request.draftId())
-                || !staff.getName().equals(session.getAttribute(IntakeController.CURRENT_OWNER)))
+            if (!(session.getAttribute("intake.draft") instanceof IntakeController.BoundDraft draft)
+                || !draft.ticket().id().equals(request.draftId())
+                || !staff.getName().equals(draft.owner()))
                 throw WorkspaceError.conflict("draft_changed", "This AI draft has expired or been replaced. Prepare a new draft, or review the details manually.");
-            var candidate = ticket.candidate();
-            if (request.message() != null && request.message().equals(session.getAttribute(IntakeController.CURRENT_TEXT))
+            var candidate = draft.ticket().candidate();
+            if (request.message() != null && request.message().equals(draft.text())
                 && candidate != null && candidate.people().equals(request.people())
                 && candidate.stepFree().equals(request.stepFree()) && candidate.start().equals(request.start()))
                 source = "spring-ai";
