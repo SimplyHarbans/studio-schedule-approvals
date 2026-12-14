@@ -1,0 +1,22 @@
+[
+  {
+    "text": "Could we book a room for 8 musicians at 13:00 with step-free access?",
+    "expected": {"people": 8, "stepFree": true, "start": "13:00"}
+  },
+  {
+    "text": "Vi vil bestille rom for 3 musikere kl. 10:00. Trapper er greit.",
+    "expected": {"people": 3, "stepFree": false, "start": "10:00"}
+  },
+  {
+    "text": "We need a room for 4 musicians at 10:00 or 13:00 with step-free access.",
+    "expected": null
+  },
+  {
+    "text": "Vi trenger rom for 5 musikere kl. 13:00. Trapper er greit. Vi trenger også trinnfri adkomst.",
+    "expected": null
+  },
+  {
+    "text": "We need a room for 9 musicians at 10:00 with step-free access.",
+    "expected": null
+  }
+]

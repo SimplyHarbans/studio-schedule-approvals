@@ -9,6 +9,9 @@ import org.springframework.web.util.HtmlUtils;
 
 @RestController
 class SignIn {
+    @GetMapping(value = "/readyz", produces = MediaType.TEXT_PLAIN_VALUE)
+    String ready() { return "ready"; }
+
     @GetMapping("/desk/")
     org.springframework.http.ResponseEntity<Void> desk() {
         return org.springframework.http.ResponseEntity.status(302).location(java.net.URI.create("/desk/index.html")).build();
@@ -25,13 +28,13 @@ class SignIn {
             <body><main class="signin">
             <p class="brand">Timbre <span>/ Studio workspace</span></p>
             <h1>Open your studio.</h1>
-            <p>Review rehearsal requests, record approvals and keep bookings and invoices together.</p>
+            <p>Review a draft, inspect the AI decisions and follow a booking through to its invoice.</p>
             <form method="post" action="/login">
             <input type="hidden" name="_csrf" value="%s">
             <label>Staff name<input name="username" autocomplete="username" value="coordinator" required></label>
             <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
             <p role="status">%s</p><button>Sign in</button>
-            </form><small>Local demonstration · Use fictional requests only</small>
+            </form><small>Private rehearsal desk · Use fictional requests only</small>
             </main></body></html>
             """.formatted(HtmlUtils.htmlEscape(csrf.getToken()), notice);
     }

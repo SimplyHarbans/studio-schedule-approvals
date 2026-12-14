@@ -36,15 +36,23 @@ class IntakeController {
         return new Session(who.getName(), token.getToken(), service.enabled());
     }
 
+    @GetMapping("/observability")
+    DraftTelemetry.Snapshot observability(Principal who, HttpSession session) {
+        return DraftTelemetry.forSession(session, who.getName()).snapshot(service.model(), service.enabled());
+    }
+
     @PostMapping("/draft")
     Ticket draft(Principal who, @RequestBody Message request, HttpSession session) {
         if (request.text() == null || request.text().isBlank() || request.text().length() > 500)
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
         var suggestion = service.suggest(request.text());
-        var ticket = new Ticket(UUID.randomUUID(), suggestion.status(), suggestion.candidate());
-        session.setAttribute(CURRENT, ticket);
-        session.setAttribute(CURRENT_TEXT, request.text());
-        session.setAttribute(CURRENT_OWNER, who.getName());
+        var ticket = new Ticket(suggestion.trace().id(), suggestion.status(), suggestion.candidate());
+        synchronized (session) {
+            session.setAttribute(CURRENT, ticket);
+            session.setAttribute(CURRENT_TEXT, request.text());
+            session.setAttribute(CURRENT_OWNER, who.getName());
+            DraftTelemetry.forSession(session, who.getName()).record(suggestion.trace());
+        }
         return ticket;
     }
 

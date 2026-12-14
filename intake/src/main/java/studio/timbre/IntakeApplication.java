@@ -59,13 +59,13 @@ public class IntakeApplication {
 
     @Bean
     SecurityFilterChain staffPages(HttpSecurity http) throws Exception {
-        return http.authorizeHttpRequests(a -> a.requestMatchers("/screen.css", "/login").permitAll()
+        return http.authorizeHttpRequests(a -> a.requestMatchers("/screen.css", "/readyz", "/login").permitAll()
                 .anyRequest().hasRole("COORDINATOR"))
             .exceptionHandling(e -> e.defaultAuthenticationEntryPointFor(
                 new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED),
                 PathPatternRequestMatcher.withDefaults().matcher("/api/**"))
                 .defaultAuthenticationEntryPointFor(new LoginUrlAuthenticationEntryPoint("/login"), AnyRequestMatcher.INSTANCE))
-            .formLogin(f -> f.loginPage("/login").defaultSuccessUrl("/workspace/", true).permitAll())
+            .formLogin(f -> f.loginPage("/login").defaultSuccessUrl("/", true).permitAll())
             .logout(l -> l.logoutSuccessUrl("/login?logout"))
             .headers(h -> h.contentSecurityPolicy(c -> c.policyDirectives(
                 "default-src 'self'; img-src 'self' data:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")))

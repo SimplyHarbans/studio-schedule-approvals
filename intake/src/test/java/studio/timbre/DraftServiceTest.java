@@ -42,8 +42,12 @@ class DraftServiceTest {
             assertEquals("system", request.at("/messages/0/role").asString());
             assertEquals(REQUEST, request.at("/messages/1/content").asString());
             assertFalse(request.path("stream").asBoolean());
-            var service = new DraftService(Optional.of(text -> Interpretation.extract(client, text)));
+            var service = new Interpretation().intake(true, "example", "http://127.0.0.1:" + server.getAddress().getPort());
             assertEquals("grounded", service.suggest(REQUEST).status());
+            var reviewer = json.readTree(sent.get());
+            assertEquals(Interpretation.REVIEW, reviewer.at("/messages/0/content").asString());
+            assertEquals(REQUEST, reviewer.at("/messages/1/content").asString());
+            assertEquals(2, reviewer.path("messages").size());
             output.set("not structured");
             assertEquals("unavailable", service.suggest(REQUEST).status());
         } finally {
@@ -67,7 +71,7 @@ class DraftServiceTest {
         "What is the policy for 4 musicians at 10:00 with step-free access?",
         "14 musicians at 10:00 with step-free access.", "4 musicians at 10:00, stairs are fine."})
     void noPrefillOnIncompleteConflictingOrInventedEvidence(String text) {
-        var draft = new DraftService(Optional.of(ignored -> ANSWER)).suggest(text);
+        var draft = new DraftService(Optional.of(new DraftService.Agents("fixture", ignored -> ANSWER, ignored -> ANSWER))).suggest(text);
         assertEquals("clarify", draft.status());
         assertNull(draft.candidate());
     }
@@ -83,8 +87,12 @@ class DraftServiceTest {
             true, 4, false, "10:00", "4 musicians", "10:00", "step-free access")));
         assertFalse(DraftService.grounded(REQUEST, new DraftService.Candidate(
             false, 4, true, "10:00", "4 musicians", "10:00", "step-free access")));
-        var failed = new DraftService(Optional.of(text -> { throw new IllegalStateException(); }));
-        assertEquals(new DraftService.Draft("unavailable", null), failed.suggest(REQUEST));
-        assertEquals(new DraftService.Draft("disabled", null), new DraftService(Optional.empty()).suggest(REQUEST));
+        var failed = new DraftService(Optional.of(new DraftService.Agents("fixture",
+            text -> { throw new IllegalStateException(); }, ignored -> ANSWER))).suggest(REQUEST);
+        assertEquals("unavailable", failed.status());
+        assertNull(failed.candidate());
+        var disabled = new DraftService(Optional.empty()).suggest(REQUEST);
+        assertEquals("disabled", disabled.status());
+        assertNull(disabled.candidate());
     }
 }

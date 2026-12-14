@@ -44,3 +44,26 @@ jobs:
             intake/target/restart-proof.json
             intake/target/completed-case.json
           if-no-files-found: error
+
+  live:
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref_name == 'review/live-studio')
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: intake
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build CPU runtime
+        run: docker build -t timbre:review .
+      - name: Verify authenticated model workflow
+        run: bash checks/live/container-check.sh
+      - name: Preserve sanitised evaluation
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-model-evidence
+          path: intake/target/live-evaluation.json
+          if-no-files-found: warn

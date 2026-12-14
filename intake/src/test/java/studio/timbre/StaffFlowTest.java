@@ -75,8 +75,30 @@ class StaffFlowTest {
             .contentType("application/json").content(reviewed)).andExpect(status().isConflict());
     }
 
+    @Test void observabilityIsAuthenticatedAndBoundToTheCurrentSession() throws Exception {
+        http.perform(get("/api/observability")).andExpect(status().isUnauthorized());
+        http.perform(get("/api/observability").with(user("viewer").roles("VIEWER"))).andExpect(status().isForbidden());
+        var session = new MockHttpSession();
+        var staff = user("coordinator").roles("COORDINATOR");
+        var result = http.perform(post("/api/draft").session(session).with(staff).with(csrf())
+            .contentType("application/json").content("{\"text\":\"synthetic-only-mark\"}"))
+            .andExpect(status().isOk()).andReturn();
+        var id = JsonMapper.builder().build().readTree(result.getResponse().getContentAsString()).path("id").asString();
+        var stats = http.perform(get("/api/observability").session(session).with(staff))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.disabled").value(1))
+            .andExpect(jsonPath("$.modelCalls").value(0)).andExpect(jsonPath("$.traces[0].id").value(id))
+            .andReturn().getResponse().getContentAsString();
+        assertFalse(stats.contains("synthetic-only-mark"));
+        assertFalse(stats.contains("coordinator"));
+        http.perform(get("/api/observability").session(new MockHttpSession()).with(staff))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.total").value(0));
+        http.perform(get("/api/observability").session(session).with(user("other").roles("COORDINATOR")))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.total").value(0));
+    }
+
     @Test void staffCorrectionChangesProvenance() {
-        var ctl = new IntakeController(new DraftService(Optional.of(text -> DraftServiceTest.ANSWER)));
+        var ctl = new IntakeController(new DraftService(Optional.of(new DraftService.Agents("fixture",
+            text -> DraftServiceTest.ANSWER, text -> DraftServiceTest.ANSWER))));
         var session = new MockHttpSession();
         var ticket = ctl.draft(() -> "coordinator", new IntakeController.Message(DraftServiceTest.REQUEST), session);
         var same = new IntakeController.Review(ticket.id(), 4, true, "10:00", true);
