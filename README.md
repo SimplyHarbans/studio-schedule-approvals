@@ -2,13 +2,31 @@
 
 [Run Studio](https://simplyharbans.github.io/workspace/#/demo) · [Architecture](https://simplyharbans.github.io/timbre/) · [All components](https://simplyharbans.github.io/#projects) · [Port Call](https://simplyharbans.github.io/port-call/) · [Engineering blog](https://simplyharbans.github.io/blog/)
 
-**Staff workflow · Java, Spring Security and Spring AI**
+**Harbans Singh Grewal** · Technical Lead & Solutions Architect · [End-to-end Software Delivery Intelligence](https://simplyharbans.github.io/ai-engineering/#lifecycle) · [CV](https://simplyharbans.github.io/cv/)
+
+**Timbre Studio · Java 21 · Spring Boot · Spring Security · Spring AI · Ollama**
 
 ## Keep an AI draft outside the booking transaction
 
 [Launch a private Codespace](https://codespaces.new/SimplyHarbans/studio-schedule-approvals) · [Sign-in and Docker instructions](intake/#start-with-a-private-instance) · [Orchestrator](intake/src/main/java/studio/timbre/DraftService.java) · [Evaluation gate](intake/checks/live/evaluate.py)
 
-A cancellation can contain every field needed to book a room. Try it beside a genuine request. Follow a proposal through evidence checks and a blind second reading, then inspect the timing and decision for each stage. A staff member still owns the booking. The private Docker instance runs inference on its own CPU. Use synthetic data only. Codespaces consumes your GitHub allowance.
+A cancellation can contain every field needed to book a room. Try it beside a genuine request. Follow a proposal through evidence checks and a blind second reading, then inspect the timing and decision for each stage. A staff member still owns the booking. The private Docker instance runs inference on its own CPU. Use synthetic data only. Each reviewer starts their own instance. To keep it free, use a personal account with [included compute and storage](https://docs.github.com/en/codespaces/troubleshooting/troubleshooting-included-usage) remaining and paid use blocked. Choose two cores, keep port 8080 private and delete your Codespace after exporting any results you need. Alternatively, inspect the recorded traces or run locally.
+
+[Private launch check](https://github.com/SimplyHarbans/studio-schedule-approvals/actions/runs/49390842294) exercised the devcontainer startup command with secure cookies, an isolated HTTPS proxy, four live model cases and a restart. The check ran on a disposable CI machine. GitHub handles account sign-in and forwarded ports in a real Codespace.
+
+### What the live container actually did
+
+[Inspect all 16 traces](https://simplyharbans.github.io/studio-ai/) · [Read the CPU incident](https://simplyharbans.github.io/blog/ready-but-unavailable/) · [Compare the reviewer prompts](https://github.com/SimplyHarbans/studio-schedule-approvals/compare/c154b77073f8dc016d16bcc3220b7824650967e1...a5491790261cbd87bd3800b5dc809aecf729aeb0)
+
+| CPU run with Qwen2.5 1.5B | Clear requests matched | Unsuitable withheld | Unavailable | Draft p95 |
+| --- | --- | --- | --- | --- |
+| [Library path failure](https://github.com/SimplyHarbans/studio-schedule-approvals/actions/runs/49385945271) | 0/8 | 0/8 | 16 | 25.05 s |
+| [Corrected runtime](https://github.com/SimplyHarbans/studio-schedule-approvals/actions/runs/49388057977) | 4/8 | 8/8 | 0 | 15.32 s |
+| [Revised reviewer](https://github.com/SimplyHarbans/studio-schedule-approvals/actions/runs/49389162488) | 6/8 | 8/8 | 0 | 16.55 s |
+
+I used the same 16 synthetic requests and model manifest in each run. A provider timeout earns no credit for withholding a draft. Both working runs made 23 model calls. The revised prompt recovered two requests and still missed two Norwegian ones. I used these examples for tuning, so I would measure fresh enquiries and manual entry time before extending the pilot.
+
+The [release checks](https://github.com/SimplyHarbans/studio-schedule-approvals/actions/runs/49389162488) exercise both the live Docker image and manual fallback. The same revision passed 38 Java tests, six evaluator tests, seven checks across process restart and Chromium journeys through sign-in, review, persistence and logout.
 
 Start with the [authenticated service](intake/). Compare the [paired model results](intake/checks/eval/) with the [recorded replay](https://simplyharbans.github.io/ai-engineering/#evaluation). Inspect the [server and restart checks](intake/checks/evidence/2026-12-14-server-workflow/) for the recovery boundary.
 
