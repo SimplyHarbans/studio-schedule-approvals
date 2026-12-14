@@ -1,0 +1,86 @@
+{
+  "schema": "timbre.java-tests.v1",
+  "jarSha256": "282dece353ec4500aa45bc7f52c6d8606b31afd7f6b0b90183ab1830cf163b6d",
+  "sourceTreeSha256": "17f08b84dbb83eab4b2827c1b8d87b3d2017f0f95aa8035d99454987e741c026",
+  "totalTests": 33,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "command": "mvn --offline --batch-mode --no-transfer-progress -Dmaven.compiler.release= -Dmaven.compiler.source=21 -Dmaven.compiler.target=21 verify",
+  "environment": "Maven 3.9.11; local Java 21.0.13.1 (minimal JDK without ct.sym); source/target21 override only for this environment; CI uses full Temurin21 and normal verify.",
+  "suites": [
+    {
+      "name": "studio.timbre.DraftServiceTest",
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 1.368,
+      "cases": [
+        "chatClientUsesStructuredOllamaRequestAndReturnsEvidence",
+        "disagreementOrModelErrorLeavesManualRoute",
+        "policyQuestionStaysWithStaffEvenIfModelSaysBooking",
+        "noPrefillOnIncompleteConflictingOrInventedEvidence(String)[1]",
+        "noPrefillOnIncompleteConflictingOrInventedEvidence(String)[2]",
+        "noPrefillOnIncompleteConflictingOrInventedEvidence(String)[3]",
+        "noPrefillOnIncompleteConflictingOrInventedEvidence(String)[4]",
+        "noPrefillOnIncompleteConflictingOrInventedEvidence(String)[5]",
+        "noPrefillOnIncompleteConflictingOrInventedEvidence(String)[6]",
+        "noPrefillOnIncompleteConflictingOrInventedEvidence(String)[7]",
+        "noPrefillOnIncompleteConflictingOrInventedEvidence(String)[8]",
+        "noPrefillOnIncompleteConflictingOrInventedEvidence(String)[9]",
+        "norwegianAndExplicitStairs"
+      ]
+    },
+    {
+      "name": "studio.timbre.StaffFlowTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 2.831,
+      "cases": [
+        "formLoginSessionAndLogout",
+        "staffCorrectionChangesProvenance",
+        "manuallyReviewedExportIsBoundToTheLatestSessionDraft"
+      ]
+    },
+    {
+      "name": "studio.timbre.WorkspaceHttpTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.351,
+      "cases": [
+        "changingTheOriginalMessageCannotKeepAiProvenance",
+        "forgedOwnerPriceAndStateFieldsCannotReachTheAggregate",
+        "onlyComparisonChildFramesAllowSameOriginEmbedding",
+        "crossAccountReadsExportsAndActionsReturnTheSameNotFound",
+        "sessionDraftCannotBeReusedFromAnotherSession",
+        "APIsRequireSessionRoleAndCsrf",
+        "lostReplyCommitsAndSameOperationRetryReturnsTheSavedBooking"
+      ]
+    },
+    {
+      "name": "studio.timbre.WorkspaceServiceTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 7.199,
+      "cases": [
+        "quoteChangeExpiresApprovalEvenWhenThePriceIsTheSame",
+        "simultaneousApprovalsCannotDoubleBookAnOverlappingSlot",
+        "changedRoomRequiresNewApprovalAndTwoWrongRecordsDoNotPass",
+        "idempotentBookingRetainsOneReservationAndHistoryAfterDatabaseReopen",
+        "cancellationNeverCreatesAReservationAndCannotEraseABookedCase",
+        "staleActionsAndOtherOwnersCannotMutateOrReadCases",
+        "simultaneousRetriesReuseTheSameOperation",
+        "adjacentReservationsFitAndFractionalHoursUseIntegerOre",
+        "sameRequestIdHasOneCaseAndRejectsDifferentDetails",
+        "insufficientCapacityAndAccessAreRejected"
+      ]
+    }
+  ]
+}

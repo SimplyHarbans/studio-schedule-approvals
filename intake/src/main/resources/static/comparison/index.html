@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="comparison-runtime" content="staff">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#172d25">
+  <title>Timbre · Booking &amp; finance comparison</title>
+  <link rel="stylesheet" href="./workspace.css">
+  <script type="module" src="./shell.mjs?snapshot=2"></script>
+</head>
+<body>
+  <a class="skip" href="#workspace">Skip to workspace</a>
+  <header class="mast">
+    <div class="wrap"><span class="brand">Timbre Studio</span><a href="../workspace/">Back to studio workspace</a></div>
+  </header>
+  <main class="wrap" id="workspace" tabindex="-1">
+    <div class="intro">
+      <h1>Booking &amp; finance comparison</h1>
+      <p id="summary">Trace a rehearsal booking from the calendar to its invoice.</p>
+      <p id="return" hidden><a href="../workspace/">Return to staff workspace</a></p>
+    </div>
+    <div class="workspace">
+      <section class="panel" data-panel="booking" aria-label="Booking review panel">
+        <div class="embedding"></div>
+        <div class="fallback">
+          <h2>Booking review</h2>
+          <p role="status">Loading the React panel…</p>
+          <button type="button" hidden>Retry booking panel</button>
+        </div>
+        <div class="panel-links">
+          <a class="standalone" href="./booking/index.html">Open booking review on its own</a>
+          <a id="jump" href="#invoice-panel" hidden>Go to invoice comparison</a>
+        </div>
+      </section>
+      <section class="panel" id="invoice-panel" tabindex="-1" data-panel="invoice" aria-label="Invoice reconciliation panel">
+        <div class="embedding"></div>
+        <div class="fallback">
+          <h2>Invoice reconciliation</h2>
+          <p role="status">Loading the Angular panel…</p>
+          <button type="button" hidden>Retry invoice panel</button>
+        </div>
+        <div class="panel-links"><a class="standalone" href="./invoice/index.html">Open invoice reconciliation on its own</a></div>
+      </section>
+    </div>
+    <noscript>Enable JavaScript to run these local booking and invoice panels.</noscript>
+  </main>
+  <footer class="mast">
+    <div class="wrap"><span>Recorded synthetic shift</span><span>Local assets · No payments</span></div>
+  </footer>
+</body>
+</html>
+

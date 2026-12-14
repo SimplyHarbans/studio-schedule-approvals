@@ -1,0 +1,102 @@
+{
+  "schema": "timbre.restart-proof.v1",
+  "startedAt": "2026-12-14T04:56:28.215926+00:00",
+  "jarSha256": "282dece353ec4500aa45bc7f52c6d8606b31afd7f6b0b90183ab1830cf163b6d",
+  "checks": [
+    {
+      "name": "Real form login, CSRF token and anonymous API denial",
+      "passed": true
+    },
+    {
+      "name": "Authenticated workspace modules and narrowly framed offline comparison panels are served",
+      "passed": true
+    },
+    {
+      "name": "Server-priced approval and committed booking despite interrupted reply",
+      "passed": true
+    },
+    {
+      "name": "Second authenticated account cannot read, export or recover another account booking",
+      "passed": true
+    },
+    {
+      "name": "SIGKILL and fresh process preserve booking, revision and audit history",
+      "passed": true
+    },
+    {
+      "name": "Retry after restart with same operation and stale revision returns one original booking",
+      "passed": true
+    },
+    {
+      "name": "Two wrong matching amounts remain on hold; correction, close and export use approved price",
+      "passed": true
+    }
+  ],
+  "sourceTreeSha256": "17f08b84dbb83eab4b2827c1b8d87b3d2017f0f95aa8035d99454987e741c026",
+  "sources": {
+    "checks/restart-proof.py": "a6f12b2783d92902eaef2fc2bedb24e7f76882e583451868275ca47363f4e1ad",
+    "pom.xml": "dfc24d216b1a477a01454e6d5f2493be672d85c27407aa4281b38a46fdcc7941",
+    "src/main/java/studio/timbre/DraftService.java": "d762a3162ed6e2c16bd2b88b69b4c1e11bbf8ddfbf8a729074f2c26d2db8842d",
+    "src/main/java/studio/timbre/IntakeApplication.java": "c7d8ee70371f1085c9fd40ebe5932c136ca5c57ab8ecb18e9649815633b229ed",
+    "src/main/java/studio/timbre/IntakeController.java": "72b2c5ead7fc6a9c7a71ad777d6e0d49ab17e406257d83c2dc3c46326c4eddd0",
+    "src/main/java/studio/timbre/Interpretation.java": "1faeb52526fd06fd03ba4f563364e2cf122ef3e0a6813ec0e3661e9bb401dd8e",
+    "src/main/java/studio/timbre/SignIn.java": "1ced995b7017a63f04e3a87cfb2c9ab002f32781e87f51eaf4baf5fa1c36d722",
+    "src/main/java/studio/timbre/WorkspaceAdvice.java": "896e5c9ed90018d53e08e9fad7773d0bf3f29942501bf128d5b121656f02034b",
+    "src/main/java/studio/timbre/WorkspaceCase.java": "28cfd8d8b1901b4d6a834deecf7ef3b29f13993e8814836898b7da4c29dd5ec2",
+    "src/main/java/studio/timbre/WorkspaceController.java": "142536c7cfe61c1a995e48bf3ee0522461ffa5bd36a9f52896e67f5ed71ee552",
+    "src/main/java/studio/timbre/WorkspaceError.java": "8f02ef4d2bc1cd808070731868972f4081495c3f408e6872979964e66f666b5d",
+    "src/main/java/studio/timbre/WorkspaceService.java": "6b1a08b958d13bbaa80dd44b0f465ebe1623411fe2030fc0d4ede9daee05b65d",
+    "src/main/resources/application.properties": "05efbd8fdce6e7ed2da43fa5f85b6bd4a5bd07a4016887423a1cfe7a89fc1c2c",
+    "src/main/resources/schema.sql": "3f0c803e6b028bb884ef4e140f6efa9d3dd8d9fdef8229caf2f8e6fc312ec3fd",
+    "src/main/resources/static/comparison/booking/index.html": "5b4c16a243c03197690992b6baa401778598339e4f296aed1b29b790ccde4999",
+    "src/main/resources/static/comparison/booking/panel.css": "79ce3e61767093febca071c7bb3d8c7c22b0c7b1645818d71547a2da268b99a0",
+    "src/main/resources/static/comparison/booking/panel.js": "e1d92fd14a9fcf30dfc3e08fe3486edf4b94227ca40390256e1ebf96a87c0cf7",
+    "src/main/resources/static/comparison/build-manifest.json": "605df222d5285790c298cdf738cceafe525a24c18ce54dec3a6e73b95f1036bf",
+    "src/main/resources/static/comparison/index.html": "3bac30ac0408798715e1fb12c6424a7cc1f6e1b416f98d151478cce9c716af6e",
+    "src/main/resources/static/comparison/invoice/3rdpartylicenses.txt": "2209276d1da26bee8cb5c93f5a70e0d1a273775c865fb25ad8e150ef981ca9d4",
+    "src/main/resources/static/comparison/invoice/index.html": "7b10522028932b6db8f0876eaf49f5ace0e7067ce8c27bd2d8d091531b45e2aa",
+    "src/main/resources/static/comparison/invoice/main.js": "23e268d8c733423650c7f4aa1b7221d6cb681d6429de0abb82f3c2b6fca565a1",
+    "src/main/resources/static/comparison/invoice/styles.css": "79ce3e61767093febca071c7bb3d8c7c22b0c7b1645818d71547a2da268b99a0",
+    "src/main/resources/static/comparison/shell.mjs": "9e3774a347e345250f52aeadc8f9514c077f153d2ddb44fabba619d36a319d44",
+    "src/main/resources/static/comparison/source/shared/handoff.mjs": "9be673f0d3d7e9985048739c124cb1eff4d0876e7d6c5d0f2cf06dc153c370c0",
+    "src/main/resources/static/comparison/source/shared/invoice.mjs": "90017b54a97ef102b2b29a19cf888d736c817bd28ba8d8f69cdc156314e8eb3c",
+    "src/main/resources/static/comparison/source/shared/money.mjs": "e7f2e79a02fd9dde93e8517a6cfe4a01c197407c7fa80793c20a5f9e86490f56",
+    "src/main/resources/static/comparison/source/shared/protocol.mjs": "5626b831c3ffd499dc10868cc5afb660c7c804907f58db0a2a6293e9b8d1365b",
+    "src/main/resources/static/comparison/source/shared/theme.css": "2e5ad3217f07c03e1c3dfc0202085032c6d2b4743c9455fa77a39abd571faa69",
+    "src/main/resources/static/comparison/workspace.css": "2a937588dc4e3001ce0571e5e5debc496fb7b52cb812a0a74b056545ec2d55a2",
+    "src/main/resources/static/desk/app.mjs": "66c4ff431322c602299b4fb1d0556ee61d9ba8948026b77826a65acf6ab201cd",
+    "src/main/resources/static/desk/desk.css": "4335ac42ca96854a1f03dad519125949f41cf2249c6c5ef30de95ec13e93acfd",
+    "src/main/resources/static/desk/domain.mjs": "5397008cf780a4138d38ffe7551df90bd8cdeced4b5f138517cf91cdc263a912",
+    "src/main/resources/static/desk/index.html": "75bae1f45f2a5dbce2d7d951cb090fe281b80325e7af8cc744ea562185e73386",
+    "src/main/resources/static/desk/inference.mjs": "64af328a7f79b97544a947195b893f6b14b07c3c1c25675e351c35010315f5b2",
+    "src/main/resources/static/desk/mark.svg": "d40c5cebd452719dae559853201fc37638977e41a331f316ffa26c49b7c661ca",
+    "src/main/resources/static/desk/shift.mjs": "e461ce34d5f1b4fb64ab2c717944305f33df375190772dac164ba506db284491",
+    "src/main/resources/static/index.html": "807bdbe20e92f9cabd70a00faa267a00219beb05e30ae6b643282172f0175e66",
+    "src/main/resources/static/intake.js": "521d874d6d4a7a676bdc517ce26e1e30e9bc0f9bfd6122b1d4e504757441209d",
+    "src/main/resources/static/screen.css": "78ab5791a0cb0e2f0ac99aa83df7e9a7a5463f208c8de37bdb214b742290708e",
+    "src/main/resources/static/workspace/README.md": "a61be67a1f74e660d28c0af4b632e988fbbfcbae9da6a6d84573258aa4e87c5d",
+    "src/main/resources/static/workspace/adapter-journey.test.mjs": "5ab17b167d65257fbc107288de31a0283b722820a5ee589ae0adf71538d0ab5f",
+    "src/main/resources/static/workspace/adapter.mjs": "1d5c0619c6fca23d5be6c775b74b31dfa1be1bcbbf83882db74c5f20736c2a3e",
+    "src/main/resources/static/workspace/app.mjs": "d337b6f03246157e9d2676b6c9d5dfba8a42f11c75adb2f5f167aa8dcfb26b1f",
+    "src/main/resources/static/workspace/index.html": "44e5de46ab47453ec9406e6a876e9e95584abe391c90fd6a220b23977013162f",
+    "src/main/resources/static/workspace/mark.svg": "1d22693a3d2dd1a021226111ba60653f9bf14bc3cb67d9df1da9622afd701c7b",
+    "src/main/resources/static/workspace/workspace.css": "8d0df68c8694d258a829bad1f605834685209c310b3f3c686f2b5ad0f82d7bbd",
+    "src/test/java/studio/timbre/DraftServiceTest.java": "fe05ac74b9d61cdc272ca42c274ce1de8e5b3360aa771c7129dcf7b20f7c345f",
+    "src/test/java/studio/timbre/StaffFlowTest.java": "1ade8a6d303835ed65058cd8009b3f9bf267f881ad4d28deeeb188c4b5f4ca7d",
+    "src/test/java/studio/timbre/WorkspaceHttpTest.java": "34a4199655776024ddc8c41035300a1fe54a17f20af391dc6a42ebc31f1b71c4",
+    "src/test/java/studio/timbre/WorkspaceServiceTest.java": "48663ef85342935f201898af15881320e71fe1c6abc336af46e560c10c30589d",
+    "src/test/resources/application.properties": "f623c868ef69e2d5dd9c7e20ddb5e6afce2dc706bf06815c0b739366dea49de8"
+  },
+  "scope": "Real local HTTP authentication, server decisions, file H2 and process restart; synthetic calendar, approval and billing.",
+  "checkoutHead": "aa6e27f80f1f806ee268de30ff4f75e64cf69965",
+  "checkoutHasChanges": true,
+  "killedProcessReturnCode": -9,
+  "bookingId": "B-1622CD16",
+  "caseId": "452958dd-8260-42e9-9ead-b59a2ffef798",
+  "finalRevision": 7,
+  "finalEventCount": 8,
+  "exportSha256": "918d9603364cbf9decade361baaa34da1d04e070dcf086475f567bab81d32e15",
+  "exportFile": "completed-case.json",
+  "passed": true,
+  "finishedAt": "2026-12-14T04:56:35.702547+00:00"
+}

@@ -1,0 +1,82 @@
+{
+  "schema": "timbre.comparison-build.v2",
+  "canonical": "SimplyHarbans/simplyharbans.github.io/studio-workspace",
+  "runtime": "staff",
+  "files": [
+    {
+      "path": "index.html",
+      "sourceSha256": "b64834394e3fda6af6f68d94caa9fb60c679730ae0bb739fe2fa699a94eb2db8",
+      "sha256": "3bac30ac0408798715e1fb12c6424a7cc1f6e1b416f98d151478cce9c716af6e"
+    },
+    {
+      "path": "shell.mjs",
+      "sourceSha256": "9e3774a347e345250f52aeadc8f9514c077f153d2ddb44fabba619d36a319d44",
+      "sha256": "9e3774a347e345250f52aeadc8f9514c077f153d2ddb44fabba619d36a319d44"
+    },
+    {
+      "path": "workspace.css",
+      "sourceSha256": "2a937588dc4e3001ce0571e5e5debc496fb7b52cb812a0a74b056545ec2d55a2",
+      "sha256": "2a937588dc4e3001ce0571e5e5debc496fb7b52cb812a0a74b056545ec2d55a2"
+    },
+    {
+      "path": "source/shared/protocol.mjs",
+      "sourceSha256": "5626b831c3ffd499dc10868cc5afb660c7c804907f58db0a2a6293e9b8d1365b",
+      "sha256": "5626b831c3ffd499dc10868cc5afb660c7c804907f58db0a2a6293e9b8d1365b"
+    },
+    {
+      "path": "source/shared/handoff.mjs",
+      "sourceSha256": "9be673f0d3d7e9985048739c124cb1eff4d0876e7d6c5d0f2cf06dc153c370c0",
+      "sha256": "9be673f0d3d7e9985048739c124cb1eff4d0876e7d6c5d0f2cf06dc153c370c0"
+    },
+    {
+      "path": "source/shared/invoice.mjs",
+      "sourceSha256": "90017b54a97ef102b2b29a19cf888d736c817bd28ba8d8f69cdc156314e8eb3c",
+      "sha256": "90017b54a97ef102b2b29a19cf888d736c817bd28ba8d8f69cdc156314e8eb3c"
+    },
+    {
+      "path": "source/shared/money.mjs",
+      "sourceSha256": "e7f2e79a02fd9dde93e8517a6cfe4a01c197407c7fa80793c20a5f9e86490f56",
+      "sha256": "e7f2e79a02fd9dde93e8517a6cfe4a01c197407c7fa80793c20a5f9e86490f56"
+    },
+    {
+      "path": "source/shared/theme.css",
+      "sourceSha256": "2e5ad3217f07c03e1c3dfc0202085032c6d2b4743c9455fa77a39abd571faa69",
+      "sha256": "2e5ad3217f07c03e1c3dfc0202085032c6d2b4743c9455fa77a39abd571faa69"
+    },
+    {
+      "path": "booking/index.html",
+      "sourceSha256": "76b27be6a8f9a03d941c22b2014358ed9371429e98ffd089cdb3c1bca32c0902",
+      "sha256": "5b4c16a243c03197690992b6baa401778598339e4f296aed1b29b790ccde4999"
+    },
+    {
+      "path": "booking/panel.js",
+      "sourceSha256": "e1d92fd14a9fcf30dfc3e08fe3486edf4b94227ca40390256e1ebf96a87c0cf7",
+      "sha256": "e1d92fd14a9fcf30dfc3e08fe3486edf4b94227ca40390256e1ebf96a87c0cf7"
+    },
+    {
+      "path": "booking/panel.css",
+      "sourceSha256": "79ce3e61767093febca071c7bb3d8c7c22b0c7b1645818d71547a2da268b99a0",
+      "sha256": "79ce3e61767093febca071c7bb3d8c7c22b0c7b1645818d71547a2da268b99a0"
+    },
+    {
+      "path": "invoice/index.html",
+      "sourceSha256": "fec208eaedaca6edd1d9f6b9777d483eda9a15a75caaea00c9f0c5c2bc348a27",
+      "sha256": "7b10522028932b6db8f0876eaf49f5ace0e7067ce8c27bd2d8d091531b45e2aa"
+    },
+    {
+      "path": "invoice/main.js",
+      "sourceSha256": "23e268d8c733423650c7f4aa1b7221d6cb681d6429de0abb82f3c2b6fca565a1",
+      "sha256": "23e268d8c733423650c7f4aa1b7221d6cb681d6429de0abb82f3c2b6fca565a1"
+    },
+    {
+      "path": "invoice/styles.css",
+      "sourceSha256": "79ce3e61767093febca071c7bb3d8c7c22b0c7b1645818d71547a2da268b99a0",
+      "sha256": "79ce3e61767093febca071c7bb3d8c7c22b0c7b1645818d71547a2da268b99a0"
+    },
+    {
+      "path": "invoice/3rdpartylicenses.txt",
+      "sourceSha256": "2209276d1da26bee8cb5c93f5a70e0d1a273775c865fb25ad8e150ef981ca9d4",
+      "sha256": "2209276d1da26bee8cb5c93f5a70e0d1a273775c865fb25ad8e150ef981ca9d4"
+    }
+  ]
+}

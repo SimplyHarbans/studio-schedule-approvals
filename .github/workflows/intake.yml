@@ -1,0 +1,46 @@
+name: Authenticated studio workflow
+
+on:
+  push:
+    paths: ['intake/**', '.github/workflows/intake.yml']
+  pull_request:
+    paths: ['intake/**', '.github/workflows/intake.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: intake
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: intake/pom.xml
+      - name: Compile and test transaction, identity and AI boundaries
+        run: mvn --batch-mode --no-transfer-progress verify
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Check guest adapter lifecycle parity
+        run: node src/main/resources/static/workspace/adapter-journey.test.mjs
+      - name: Exercise HTTP workflow across a killed process
+        run: python3 checks/restart-proof.py --jar target/intake-1.0.0.jar --output target/restart-proof.json
+      - name: Preserve verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: authenticated-workflow-evidence
+          path: |
+            intake/target/surefire-reports/
+            intake/target/restart-proof.json
+            intake/target/completed-case.json
+          if-no-files-found: error

@@ -78,10 +78,11 @@ class StaffFlowTest {
     @Test void staffCorrectionChangesProvenance() {
         var ctl = new IntakeController(new DraftService(Optional.of(text -> DraftServiceTest.ANSWER)));
         var session = new MockHttpSession();
-        var ticket = ctl.draft(new IntakeController.Message(DraftServiceTest.REQUEST), session);
+        var ticket = ctl.draft(() -> "coordinator", new IntakeController.Message(DraftServiceTest.REQUEST), session);
         var same = new IntakeController.Review(ticket.id(), 4, true, "10:00", true);
         var corrected = new IntakeController.Review(ticket.id(), 5, true, "10:00", true);
-        assertEquals("spring-ai", ctl.export(same, session).getBody().source());
-        assertEquals("manual", ctl.export(corrected, session).getBody().source());
+        assertEquals("spring-ai", ctl.export(() -> "coordinator", same, session).getBody().source());
+        assertEquals("manual", ctl.export(() -> "coordinator", corrected, session).getBody().source());
     }
 }
+

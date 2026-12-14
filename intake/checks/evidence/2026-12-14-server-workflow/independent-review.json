@@ -1,0 +1,16 @@
+{
+  "verdict": "PASS",
+  "caseId": "452958dd-8260-42e9-9ead-b59a2ffef798",
+  "bookingId": "B-1622CD16",
+  "room": "Cedar",
+  "durationMinutes": 120,
+  "expectedOre": 54000,
+  "events": 8,
+  "reasons": [
+    "The reviewed request, current agreement, booking, billing and closed lifecycle are internally consistent with the independent room tariff."
+  ],
+  "scope": "Internal consistency of an unsigned synthetic workspace export; not identity, consent or payment authentication.",
+  "inputSha256": "918d9603364cbf9decade361baaa34da1d04e070dcf086475f567bab81d32e15",
+  "checkerSha256": "fb33948fc923c8ccbe69c405ba2f99944ff8f02c0216e178e019f3f9f3c9dc0d",
+  "checkerSource": "timbre-acceptance/workspace-review/check_workspace.py"
+}

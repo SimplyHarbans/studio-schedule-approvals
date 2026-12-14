@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "workflow": "request \u2192 quote \u2192 approval \u2192 conflict \u2192 replacement \u2192 fresh approval \u2192 saved booking with lost reply \u2192 reload \u2192 same-operation retry \u2192 invoice hold \u2192 correct \u2192 close",
+  "extra": "variable time/duration, lower price room, calendar overlap, idempotent creation, cancellation, input validation",
+  "booking": "B-D725EC44",
+  "interruptedEvents": 11,
+  "interruptedRevision": 10,
+  "normalEvents": 6,
+  "normalRevision": 6,
+  "command": "node src/main/resources/static/workspace/adapter-journey.test.mjs",
+  "runtime": "v24.24.0",
+  "sourceTreeSha256": "17f08b84dbb83eab4b2827c1b8d87b3d2017f0f95aa8035d99454987e741c026"
+}
