@@ -1,6 +1,18 @@
 # Studio Schedule Approvals
 
-[**Sign in to the rehearsal desk locally**](intake/) · [Open the guest desk](https://simplyharbans.github.io/desk/) · [Reproduce the Spring AI comparison](intake/checks/eval/)
+[Run Studio](https://simplyharbans.github.io/workspace/#/demo) · [Architecture](https://simplyharbans.github.io/timbre/) · [All components](https://simplyharbans.github.io/#projects) · [Port Call](https://simplyharbans.github.io/port-call/) · [Engineering blog](https://simplyharbans.github.io/blog/)
+
+**Staff workflow · Java, Spring Security and Spring AI**
+
+## Keep an AI draft outside the booking transaction
+
+Start with the [authenticated service](intake/). Compare the [paired model results](intake/checks/eval/) with the [recorded replay](https://simplyharbans.github.io/ai-engineering/#evaluation). Inspect the [server and restart checks](intake/checks/evidence/2026-12-14-server-workflow/) for the recovery boundary.
+
+Export a closed workspace case and run the [independent Python review](https://github.com/SimplyHarbans/timbre-acceptance/tree/master/workspace-review). The public Studio uses local browser storage. The CLI proposal exchange below is a separate exercise.
+
+---
+
+[**Sign in to the rehearsal desk locally**](intake/) · [Open the guest workspace](https://simplyharbans.github.io/workspace/) · [Reproduce the Spring AI comparison](intake/checks/eval/)
 
 The new [staff application](intake/) runs Spring Boot 4.2, Spring Security and Spring AI 2.1. A coordinator reviews a message, confirms the requirements, handles a room conflict and checks the final invoice against the accepted price. The model is optional. The original planning and approval exercises below run separately.
 
