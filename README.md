@@ -1,5 +1,7 @@
 # Timbre Studio · Authenticated Spring AI service
 
+[Portfolio in one minute](https://simplyharbans.github.io/#overview) · [Verify the version behind a result](https://simplyharbans.github.io/blog/printed-ticket/)
+
 <a id="keep-an-ai-draft-outside-the-booking-transaction"></a>
 
 ## A cancellation can look exactly like a booking
