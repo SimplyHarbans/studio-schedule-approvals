@@ -42,6 +42,20 @@ The [16-case evaluation](intake/checks/live/) checks two passes of one model. Th
 
 Export a closed workspace case and run the [independent Python review](https://github.com/SimplyHarbans/timbre-acceptance/tree/master/workspace-review). The public Studio uses local browser storage. The CLI proposal exchange below is a separate exercise.
 
+## Can a successful transaction leave the wrong time on screen?
+
+A rehearsal moves from 10:00 to 13:00. The schedule commits the agreed time. The front desk still sees 10:00 because a query copied the schedule before a pending JDBC batch ran.
+
+I wrote a [standalone Java and H2 regression test](intake/src/test/java/studio/timbre/ScheduleExportTest.java) to reproduce this failure. The same test runs the batch before taking the snapshot, then rolls the change back in a separate scenario. A second database connection checks what another reader can see before and after commit.
+
+From the repository root with Java 21 and Maven, run the three cases.
+
+```sh
+mvn -f intake/pom.xml -Dtest=ScheduleExportTest test
+```
+
+This is an isolated example of statement ordering. The [staff booking service](intake/src/main/java/studio/timbre/WorkspaceService.java) has its own transaction and recovery tests.
+
 ## Schedule change CLI
 
 [Companion React example](https://github.com/SimplyHarbans/studio-schedule-review) · [More studio projects](https://simplyharbans.github.io/#timbre)
