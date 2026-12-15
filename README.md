@@ -12,6 +12,8 @@ A message can contain a room, a time and a group size and still ask to cancel. I
 
 Spring Security protects the staff workspace. The application owns pricing, approval and reservation state. A provider timeout leaves a manual route and a trace of the failure.
 
+The [authenticated workspace](intake/) is a standalone Java 21 application. The repository root builds the separate [Java 17 proposal CLI](#schedule-change-cli) and [in-memory scheduling example](#copperline-demonstration).
+
 [Read the incident investigation](https://simplyharbans.github.io/blog/ready-but-unavailable/) · [Run the signed-in workspace](intake/)
 
 ## Run privately
@@ -36,7 +38,7 @@ I used the same 16 synthetic requests and model manifest in each run. A provider
 
 The [release checks](https://github.com/SimplyHarbans/studio-schedule-approvals/actions/runs/49389162488) exercise both the live Docker image and manual fallback. The same revision passed 38 Java tests, six evaluator tests, seven checks across process restart and Chromium journeys through sign-in, review, persistence and logout.
 
-Start with the [authenticated service](intake/). Compare the [paired model results](intake/checks/eval/) with the [recorded replay](https://simplyharbans.github.io/ai-engineering/#evaluation). Inspect the [server and restart checks](intake/checks/evidence/2026-12-14-server-workflow/) for the recovery boundary.
+The [16-case evaluation](intake/checks/live/) checks two passes of one model. The earlier [paired model results](intake/checks/eval/) and [recorded replay](https://simplyharbans.github.io/ai-engineering/#evaluation) compare two model sizes on 11 requests. The [server and restart checks](intake/checks/evidence/2026-12-14-server-workflow/) cover persistence separately.
 
 Export a closed workspace case and run the [independent Python review](https://github.com/SimplyHarbans/timbre-acceptance/tree/master/workspace-review). The public Studio uses local browser storage. The CLI proposal exchange below is a separate exercise.
 
@@ -69,7 +71,7 @@ This CLI reviews a single synthetic booking against report facts. It does not in
 
 ## Copperline demonstration
 
-## Run the example
+### Run the example
 
 Use JDK 17 or newer and Maven 3.9 or newer. From this repository root:
 
@@ -79,7 +81,7 @@ mvn clean verify
 
 The tests are the executable demonstration. They create fictional bookings and establish authenticated subjects in Spring Security's context with no passwords or web server. Maven may download build dependencies on the first run.
 
-## Follow a move
+### Follow a move
 
 | Operation | Required authority | Effect |
 | --- | --- | --- |
@@ -90,7 +92,7 @@ In the fixture, Ridge Meridian occupies the Live Room at 14:00–16:00. A coordi
 
 `SecuredSchedule` reads the actor and exact authorities from `SecurityContextHolder` for each call. Missing, unauthenticated, anonymous and remember-me identities are rejected, as are identities without a stable subject name. A subject with both authorities still needs a different approver. `Schedule` enforces those rules and holds a single lock across validation and mutation. Successful approval increments the booking revision and consumes the proposal. Tests cover denied calls, stale proposals, overlap checks, replay and competing approvals.
 
-## Review a pair
+### Review a pair
 
 In a second fixture only Ridge Meridian is booked. The incoming band wants that exact slot. Splitting the move and replacement into two writes would let a third band take the newly available room. The service validates both effects before changing either booking. It checks the current revision, new time, incoming ID and reviewer while holding the same lock.
 
@@ -103,9 +105,9 @@ java -cp out studio.PairReplay --approve-fixture proposal.tsv
 
 Paste the single output line back into React. The two supported later start times are 960 and 1080 minutes after midnight. Each replay creates an isolated one-day schedule. The CLI uses two fictional subjects. Its return file demonstrates data exchange and carries no authentication. Spring callers use `SecuredSchedule.proposePair` and `approve` with actual context-derived subjects. These examples do not change the Timbre calendar.
 
-## Scope
+### Scope
 
-The example models moves for one studio, in local studio time, inside one JVM. State disappears on restart. It has no login provider, HTTP endpoint, durable audit log, rejection action or expiry policy for pending proposals. A production integration would need an authentication provider that supplies a canonical, immutable subject ID through `Authentication.getName()`, plus durable transactional storage to preserve the same checks across instances. The React example can be used independently.
+The Copperline example models moves for one studio, in local studio time, inside one JVM. State disappears on restart. It has no login provider, HTTP endpoint, durable audit log, rejection action or expiry policy for pending proposals. A production integration would need an authentication provider that supplies a canonical, immutable subject ID through `Authentication.getName()`, plus durable transactional storage to preserve the same checks across instances. The React example can be used independently.
 
 ---
 
