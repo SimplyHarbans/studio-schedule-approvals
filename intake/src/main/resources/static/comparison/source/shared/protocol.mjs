@@ -24,4 +24,3 @@ export function panelBridge(main, receive) {
     close() { observer.disconnect(); window.removeEventListener('message', handle); },
   };
 }
-

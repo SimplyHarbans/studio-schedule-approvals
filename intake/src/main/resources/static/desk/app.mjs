@@ -175,8 +175,8 @@ function body(s){
       <p class="safe">${same}<br><strong>${esc(b.id)}</strong></p>
       <div class="actions">${btn('retry','Retry same booking','lite')}</div>
       <hr><h3>Compare the billing feed</h3><p>Load a simulated register and invoice for this booking.</p>
-      <div class="actions">${btn('exact','Use agreed price')}${btn('stale','Both use the other price','quiet')}${btn('penny','Add 1 øre to invoice','lite')}</div>
-      <p class="hint">Try the other price to see why two matching records can still be wrong.</p>`;
+      <div class="actions">${btn('exact','Use agreed price')}${btn('stale','Use the other room’s price for both','quiet')}${btn('penny','Add NOK 0.01 to invoice','lite')}</div>
+      <p class="hint">The register and invoice must both match the price the band approved.</p>`;
     case 'exception':case 'matched':case 'closed':{
       const hold=s.stage==='exception', closed=s.stage==='closed',delta=i.ore-s.approved.ore;
       const href=portfolio+'studio-workspace/?desk=1#handoff='+btoa(JSON.stringify(shift.active.handoff)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');

@@ -14,7 +14,7 @@ window.addEventListener('hashchange', () => {
 });
 if (desk.record || desk.error) {
   document.querySelector('#return').hidden = false;
-  document.querySelector('.release-case').hidden = true;
+  document.querySelector('.release-case')?.remove();
   document.querySelector('footer span').textContent = 'Unsigned synthetic snapshot';
   const summary = document.querySelector('#summary');
   if (desk.error) {
@@ -38,8 +38,6 @@ if (desk.record || desk.error) {
       target.scrollIntoView({block:'start'});
     });
   }
-} else {
-  document.querySelector('#summary').textContent = 'Trace a recorded rehearsal booking from the calendar to its invoice.';
 }
 
 const panels = [...document.querySelectorAll('[data-panel]')].map(region => ({

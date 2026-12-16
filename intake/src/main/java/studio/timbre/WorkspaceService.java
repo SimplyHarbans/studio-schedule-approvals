@@ -366,7 +366,7 @@ final class WorkspaceService {
 
     private static void amount(Long value) {
         if (value == null || value < 0 || value > 100_000_000L)
-            throw WorkspaceError.bad("Use a non-negative whole number of øre up to NOK 1,000,000 for each record.");
+            throw WorkspaceError.bad("Enter each amount as an integer from 0 to 100000000 in minor units (NOK 0.00 to NOK 1,000,000.00).");
     }
 
     private static String validateId(String value, String label) {

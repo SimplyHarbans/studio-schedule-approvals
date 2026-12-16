@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#172d25">
   <title>Timbre · Booking &amp; finance comparison</title>
-  <link rel="stylesheet" href="./workspace.css">
-  <script type="module" src="./shell.mjs?snapshot=2"></script>
+  <link rel="stylesheet" href="./workspace.css?v=5666ceafb6">
+  <script type="module" src="./shell.mjs?v=3bcf0ee24e"></script>
 </head>
 <body>
   <a class="skip" href="#workspace">Skip to workspace</a>
@@ -17,7 +17,7 @@
   <main class="wrap" id="workspace" tabindex="-1">
     <div class="intro">
       <h1>Booking &amp; finance comparison</h1>
-      <p id="summary">Trace a rehearsal booking from the calendar to its invoice.</p>
+      <p id="summary">Choose <strong>Cedar at 10:00</strong> in React. In Angular, select <strong>Add NOK 0.01</strong> to flag the invoice, then <strong>Restore original</strong> to match it again.</p>
       <p id="return" hidden><a href="../workspace/">Return to staff workspace</a></p>
     </div>
     <div class="workspace">
@@ -29,8 +29,8 @@
           <button type="button" hidden>Retry booking panel</button>
         </div>
         <div class="panel-links">
-          <a class="standalone" href="./booking/index.html">Open booking review on its own</a>
           <a id="jump" href="#invoice-panel" hidden>Go to invoice comparison</a>
+          <a class="standalone" href="./booking/index.html">Open booking separately</a>
         </div>
       </section>
       <section class="panel" id="invoice-panel" tabindex="-1" data-panel="invoice" aria-label="Invoice reconciliation panel">
@@ -40,7 +40,7 @@
           <p role="status">Loading the Angular panel…</p>
           <button type="button" hidden>Retry invoice panel</button>
         </div>
-        <div class="panel-links"><a class="standalone" href="./invoice/index.html">Open invoice reconciliation on its own</a></div>
+        <div class="panel-links"><a class="standalone" href="./invoice/index.html">Open invoice separately</a></div>
       </section>
     </div>
     <noscript>Enable JavaScript to run these local booking and invoice panels.</noscript>

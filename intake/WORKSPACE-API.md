@@ -1,6 +1,6 @@
 # Durable rehearsal workspace
 
-All endpoints below require the staff session. POST requests carry the `X-CSRF-TOKEN` header from `GET /api/session`. Each staff identity owns a separate synthetic studio. The server supplies identity, room prices, quote IDs, booking IDs and audit entries. Amounts use integer øre. Approval means the coordinator records a musician's decision. It does not claim a customer signed in.
+All endpoints below require the staff session. POST requests carry the `X-CSRF-TOKEN` header from `GET /api/session`. Each staff identity owns a separate synthetic studio. The server supplies identity, room prices, quote IDs, booking IDs and audit entries. Send amounts as integers in minor units. For NOK 540.00, send `54000`. Approval means the coordinator records a musician's decision. It does not claim a customer signed in.
 
 ## HTTP contract
 

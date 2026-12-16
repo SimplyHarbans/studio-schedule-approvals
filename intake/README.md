@@ -47,7 +47,7 @@ For a persistent private deployment, run one replica behind HTTPS with private i
 ## Complete a case
 
 1. **Create a request.** Supply a title, fictional musician, message, date, start, duration, group size and access need. Confirm the reviewed details. The dashboard can hold several requests; open any saved case to continue.
-2. **Choose a room.** Eligibility combines capacity and step-free access. Availability checks the requested date and the entire interval, including partially overlapping reservations. Prices come from the server catalog in integer øre.
+2. **Choose a room.** Eligibility combines capacity and step-free access. Availability checks the requested date and the entire interval, including partially overlapping reservations. The server catalog stores prices in integer minor units. For example, `54000` represents NOK 540.00.
 3. **Record the musician’s approval.** The coordinator records the approving musician’s name. The approval refers to one immutable quote ID. Replacing the room or simply issuing a new quote clears the earlier approval.
 4. **Reserve and recover.** Booking commits the reservation, case revision and history together. The client retains a UUID for that intent. The optional interrupted-reply scenario returns HTTP 503 after the commit. Reopen the case or retry the same operation: the server returns the original booking without another write. A different operation ID cannot create a second booking for the case.
 5. **Compare billing.** Enter the synthetic register and invoice amounts. Each must match the accepted quote. If a Cedar booking is approved at NOK 540, two records both showing NOK 330 stay on hold. Applying the synthetic correction restores the accepted amount.

@@ -27,4 +27,3 @@ button:hover:not(:disabled) { box-shadow: inset 0 0 0 2px currentColor; }
 button:disabled { background: var(--paper); border-color: var(--rule); color: var(--muted); cursor: default; }
 :focus-visible { outline: 3px solid #aa522e; outline-offset: 3px; }
 [hidden] { display: none !important; }
-
